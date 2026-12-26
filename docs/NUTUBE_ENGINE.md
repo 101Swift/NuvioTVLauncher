@@ -36,8 +36,13 @@ Since then we deleted 92 unused upstream files (cleanup pass, `73eaf6d`) and cha
 
 ## Moving the pin
 
+Every Thursday morning `.github/workflows/engine-update.yml` looks for a newer engine, tries it, and opens (or refreshes)
+one pull request against `dev` from the branch `engine-update`: what is new, whether it builds, and the files to merge.
+It never merges. Do the steps below on that branch; once someone else has committed there, the check leaves it alone.
+
 1. In `third_party/MediaServiceCore`, check out the new commit (and `git submodule update` for SharedModules).
-2. Build. For each file the build names: merge SmartTube's change into ours, put the new fingerprint (the build
+2. Copy the scripts SmartTube changed in `src/main/assets` to ours (`mediaservicecore/<module>/src/main/assets`): the build
+   doesn't notice old ones. Build. For each file the build names: merge SmartTube's change into ours, put the new fingerprint (the build
    prints it) on its line. A file SmartTube removed or moved shows as "missing".
 3. If a new SmartTube file doesn't compile because it needs one we don't compile, take it off the `removed` list.
 4. Test nuTube and Music (sign-in, playback, comments, Liked Music), then release.
