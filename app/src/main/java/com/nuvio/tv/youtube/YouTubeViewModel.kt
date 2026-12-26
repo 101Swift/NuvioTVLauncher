@@ -325,6 +325,8 @@ class YouTubeViewModel @Inject constructor(
         }
 
         override suspend fun lookup(videoId: String): Result<YtPlayable> = lookupById(videoId, "", null).await()
+
+        override suspend fun downloadChoices(videoId: String): List<YtDownloadChoice> = this@YouTubeViewModel.downloadChoices(videoId)
     }
 
     override fun onCleared() {
