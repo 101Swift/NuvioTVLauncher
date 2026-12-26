@@ -263,6 +263,7 @@
     <string name="launcher_settings_background_glow_desc">"Za stranjo Domov, ko je aplikacija označena: nežen sij v barvah vaše teme."</string>
     <string name="launcher_settings_background_artwork_desc">"Za stranjo Domov, ko je aplikacija označena: njena lastna slika, zamegljena."</string>
     <string name="launcher_settings_background_custom_desc">"Za stranjo Domov, ko je aplikacija označena: vaša slika."</string>
+    <string name="launcher_settings_background_none_desc">"Za stranjo Domov, ko je aplikacija označena: samo navadno ozadje."</string>
     <string name="launcher_settings_wallpaper_desc">"Slika iz shrambe televizorja ali s pogona USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikone iz aplikacije s paketom ikon, za vse aplikacije. Držite OK na aplikaciji, da spremenite samo njeno ikono."</string>
     <string name="launcher_settings_now_playing_card_desc">"Kaj se predvaja, s predvajanjem/premorom in naslednjim, v zgornji vrstici strani Domov ob Obvestilih."</string>

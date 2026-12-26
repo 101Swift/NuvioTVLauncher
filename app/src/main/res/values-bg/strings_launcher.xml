@@ -262,6 +262,7 @@
     <string name="launcher_settings_background_glow_desc">"Зад Начало, докато приложение е откроено: приглушено сияние в цветовете на темата ви."</string>
     <string name="launcher_settings_background_artwork_desc">"Зад Начало, докато приложение е откроено: неговото изображение, размазано."</string>
     <string name="launcher_settings_background_custom_desc">"Зад Начало, докато приложение е откроено: ваша картина."</string>
+    <string name="launcher_settings_background_none_desc">"Зад Начало, докато приложение е откроено: само обикновеният фон."</string>
     <string name="launcher_settings_wallpaper_desc">"Изображение от паметта на телевизора или от USB устройство."</string>
     <string name="launcher_settings_icon_pack_desc">"Икони от пакет с икони за всички приложения. Задръжте OK върху приложение, за да смените само неговата икона."</string>
     <string name="launcher_settings_now_playing_card_desc">"Какво се възпроизвежда, с пускане/пауза и следващо, в горната лента на Начало до „Известия“."</string>

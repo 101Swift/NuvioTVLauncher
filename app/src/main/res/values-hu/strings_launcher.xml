@@ -264,6 +264,7 @@
     <string name="launcher_settings_background_glow_desc">"A Kezdőlap mögött, ha egy alkalmazás ki van jelölve: halvány ragyogás a témád színeiben."</string>
     <string name="launcher_settings_background_artwork_desc">"A Kezdőlap mögött, ha egy alkalmazás ki van jelölve: az alkalmazás saját képe, elmosva."</string>
     <string name="launcher_settings_background_custom_desc">"A Kezdőlap mögött, ha egy alkalmazás ki van jelölve: egy saját kép."</string>
+    <string name="launcher_settings_background_none_desc">"A Kezdőlap mögött, ha egy alkalmazás ki van jelölve: csak a sima háttér."</string>
     <string name="launcher_settings_wallpaper_desc">"Kép a TV tárhelyéről vagy USB-meghajtóról."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikonok egy ikoncsomagból, minden alkalmazáshoz. Tartsd lenyomva az OK-t egy alkalmazáson, ha csak azét cserélnéd."</string>
     <string name="launcher_settings_now_playing_card_desc">"Ami éppen szól, lejátszás/szünet és következő gombbal, a Kezdőlap felső sávjában az Értesítések mellett."</string>

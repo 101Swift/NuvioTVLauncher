@@ -267,6 +267,7 @@
     <string name="launcher_settings_background_glow_desc">"Za ekranem głównym, gdy aplikacja jest podświetlona: delikatna poświata w kolorach motywu."</string>
     <string name="launcher_settings_background_artwork_desc">"Za ekranem głównym, gdy aplikacja jest podświetlona: rozmyta grafika tej aplikacji."</string>
     <string name="launcher_settings_background_custom_desc">"Za ekranem głównym, gdy aplikacja jest podświetlona: twój własny obraz."</string>
+    <string name="launcher_settings_background_none_desc">"Za ekranem głównym, gdy aplikacja jest podświetlona: tylko zwykłe tło."</string>
     <string name="launcher_settings_wallpaper_desc">"Obraz z pamięci telewizora lub dysku USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikony z aplikacji z pakietem ikon, dla każdej aplikacji. Przytrzymaj OK na aplikacji, aby zmienić tylko jej ikonę."</string>
     <string name="launcher_settings_now_playing_card_desc">"To, co gra, z przyciskami odtwarzania/pauzy i następny, na górnym pasku ekranu głównego obok Powiadomień."</string>

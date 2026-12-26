@@ -261,6 +261,7 @@
     <string name="launcher_settings_background_glow_desc">"Už Pagrindinio, kai programa pažymėta: blausus švytėjimas jūsų temos spalvomis."</string>
     <string name="launcher_settings_background_artwork_desc">"Už Pagrindinio, kai programa pažymėta: jos pačios paveikslėlis, sulietas."</string>
     <string name="launcher_settings_background_custom_desc">"Už Pagrindinio, kai programa pažymėta: jūsų paveikslėlis."</string>
+    <string name="launcher_settings_background_none_desc">"Už Pagrindinio, kai programa pažymėta: tik paprastas fonas."</string>
     <string name="launcher_settings_wallpaper_desc">"Paveikslėlis iš TV atminties arba USB laikmenos."</string>
     <string name="launcher_settings_icon_pack_desc">"Piktogramos iš piktogramų paketo programos, visoms programoms. Laikykite OK ant programos, kad pakeistumėte tik jos piktogramą."</string>
     <string name="launcher_settings_now_playing_card_desc">"Kas leidžiama, su leisti / pristabdyti ir kitu, Pagrindinio viršutinėje juostoje šalia Pranešimų."</string>

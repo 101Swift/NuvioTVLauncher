@@ -268,6 +268,7 @@
     <string name="launcher_settings_background_glow_desc">"Bir uygulama vurgulanırken Ana sayfanın arkasında: temanın renklerinde hafif bir parıltı."</string>
     <string name="launcher_settings_background_artwork_desc">"Bir uygulama vurgulanırken Ana sayfanın arkasında: o uygulamanın bulanık görseli."</string>
     <string name="launcher_settings_background_custom_desc">"Bir uygulama vurgulanırken Ana sayfanın arkasında: kendi resmin."</string>
+    <string name="launcher_settings_background_none_desc">"Bir uygulama vurgulanırken Ana sayfanın arkasında: yalnızca düz arka plan."</string>
     <string name="launcher_settings_wallpaper_desc">"TV depolamasından veya USB sürücüden bir resim."</string>
     <string name="launcher_settings_icon_pack_desc">"Her uygulama için bir simge paketi uygulamasından simgeler. Yalnızca birinin simgesini değiştirmek için o uygulamada OK\'i basılı tut."</string>
     <string name="launcher_settings_now_playing_card_desc">"Ana sayfanın üst çubuğunda, Bildirimler\'in yanında çalan şey; oynat/duraklat ve sonraki ile."</string>

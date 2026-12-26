@@ -264,6 +264,7 @@
     <string name="launcher_settings_background_glow_desc">"應用程式醒目顯示時首頁後方：主題顏色的柔和光暈。"</string>
     <string name="launcher_settings_background_artwork_desc">"應用程式醒目顯示時首頁後方：該應用程式自己的圖像，經過模糊處理。"</string>
     <string name="launcher_settings_background_custom_desc">"應用程式醒目顯示時首頁後方：你自己的圖片。"</string>
+    <string name="launcher_settings_background_none_desc">"應用程式醒目顯示時首頁後方：只有純色背景。"</string>
     <string name="launcher_settings_wallpaper_desc">"來自電視儲存空間或 USB 隨身碟的圖片。"</string>
     <string name="launcher_settings_icon_pack_desc">"來自圖示包應用程式的圖示，用於所有應用程式。在應用程式上按住 OK 可只變更它的圖示。"</string>
     <string name="launcher_settings_now_playing_card_desc">"正在播放的內容，附播放/暫停和下一個，顯示在首頁頂端列的「通知」旁。"</string>

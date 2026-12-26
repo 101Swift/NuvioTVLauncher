@@ -264,6 +264,7 @@
     <string name="launcher_settings_background_glow_desc">"Πίσω από την Αρχική όσο είναι επιλεγμένη μια εφαρμογή: απαλή λάμψη στα χρώματα του θέματος."</string>
     <string name="launcher_settings_background_artwork_desc">"Πίσω από την Αρχική όσο είναι επιλεγμένη μια εφαρμογή: τα δικά της γραφικά, θολωμένα."</string>
     <string name="launcher_settings_background_custom_desc">"Πίσω από την Αρχική όσο είναι επιλεγμένη μια εφαρμογή: μια δική σας εικόνα."</string>
+    <string name="launcher_settings_background_none_desc">"Πίσω από την Αρχική όσο είναι επιλεγμένη μια εφαρμογή: μόνο το απλό φόντο."</string>
     <string name="launcher_settings_wallpaper_desc">"Μια εικόνα από τον χώρο αποθήκευσης της τηλεόρασης ή δίσκο USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Εικονίδια από εφαρμογή πακέτου εικονιδίων, για όλες τις εφαρμογές. Κρατήστε πατημένο το OK σε μία για να αλλάξετε μόνο το δικό της."</string>
     <string name="launcher_settings_now_playing_card_desc">"Ό,τι παίζει, με αναπαραγωγή/παύση και επόμενο, στην επάνω γραμμή της Αρχικής δίπλα στις Ειδοποιήσεις."</string>

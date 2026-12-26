@@ -261,6 +261,7 @@
     <string name="launcher_settings_background_glow_desc">"Bag Hjem, mens en app er fremhævet: en dæmpet glød i dit temas farver."</string>
     <string name="launcher_settings_background_artwork_desc">"Bag Hjem, mens en app er fremhævet: appens egen illustration, sløret."</string>
     <string name="launcher_settings_background_custom_desc">"Bag Hjem, mens en app er fremhævet: dit eget billede."</string>
+    <string name="launcher_settings_background_none_desc">"Bag Hjem, mens en app er fremhævet: kun den almindelige baggrund."</string>
     <string name="launcher_settings_wallpaper_desc">"Et billede fra tv\'ets lager eller et USB-drev."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikoner fra en ikonpakke-app til alle apps. Hold OK på en app for kun at ændre dens ikon."</string>
     <string name="launcher_settings_now_playing_card_desc">"Det, der afspilles, med afspil/pause og næste, i topbjælken på Hjem ved siden af Notifikationer."</string>

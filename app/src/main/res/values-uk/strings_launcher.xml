@@ -264,6 +264,7 @@
     <string name="launcher_settings_background_glow_desc">"За Головною, коли застосунок виділено: м\'яке сяйво в кольорах вашої теми."</string>
     <string name="launcher_settings_background_artwork_desc">"За Головною, коли застосунок виділено: розмита ілюстрація цього застосунку."</string>
     <string name="launcher_settings_background_custom_desc">"За Головною, коли застосунок виділено: ваше власне зображення."</string>
+    <string name="launcher_settings_background_none_desc">"За Головною, коли застосунок виділено: лише звичайне тло."</string>
     <string name="launcher_settings_wallpaper_desc">"Зображення зі сховища телевізора або USB-накопичувача."</string>
     <string name="launcher_settings_icon_pack_desc">"Значки з набору значків для всіх застосунків. Утримуйте OK на застосунку, щоб змінити лише його значок."</string>
     <string name="launcher_settings_now_playing_card_desc">"Що грає, з кнопками відтворення/паузи й далі, на верхній панелі Головної біля Сповіщень."</string>

@@ -265,6 +265,7 @@
     <string name="launcher_settings_background_glow_desc">"Phía sau Trang chủ khi chọn ứng dụng: ánh sáng mờ theo màu chủ đề."</string>
     <string name="launcher_settings_background_artwork_desc">"Phía sau Trang chủ khi chọn ứng dụng: hình của chính ứng dụng đó, làm mờ."</string>
     <string name="launcher_settings_background_custom_desc">"Phía sau Trang chủ khi chọn ứng dụng: hình của riêng bạn."</string>
+    <string name="launcher_settings_background_none_desc">"Phía sau Trang chủ khi chọn ứng dụng: chỉ nền trơn."</string>
     <string name="launcher_settings_wallpaper_desc">"Hình từ bộ nhớ của TV hoặc ổ USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Biểu tượng từ ứng dụng gói biểu tượng, cho mọi ứng dụng. Giữ OK trên một ứng dụng để chỉ đổi biểu tượng của nó."</string>
     <string name="launcher_settings_now_playing_card_desc">"Nội dung đang phát, kèm phát/tạm dừng và tiếp theo, ở thanh trên cùng của Trang chủ cạnh Thông báo."</string>

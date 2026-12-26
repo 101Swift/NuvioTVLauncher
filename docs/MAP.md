@@ -1133,7 +1133,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeUprightPage.kt`: NuTubeUprightActions, NuTubeUprightPage()
 - `NuTubeWatchSettingRows.kt`: NuTubeSponsorChoiceRows(), NuTubeStillWatchingSettingRow(), NuTubeHiddenRowsSettingRow()
 - `NuTubeWindowPicture.kt`: PictureStep, FIRST_LEAD_MS, MOST_LEAD_MS, nextLead(), pictureStep(), NuTubeWindowPicture()
-- `NuTubeYours.kt`: YtYours, isFiltered, openYours(), youRows(), checkBell(), bellHasNew()
+- `NuTubeYours.kt`: YtYours, isYou, isFiltered, openYours(), youRows(), checkBell(), bellHasNew()
 - `RefusedLinksPolicy.kt`: RefusedLinksPolicy
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
 - `YouTubeAfterWatching.kt`: tabCacheMaxAge(), noteWatched(), refreshAfterWatching()
@@ -2887,7 +2887,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GuideChannelFilters.kt`: GuideChannelFilters, GuideListings, GuideChannelLanguages
 - `LiveSmoothness.kt`: LiveSmoothness
 - `LiveTvModels.kt`: PlaylistSource, EpgSource, CatchupInfo, LiveChannel, DrmInfo, ChannelNameSchedule, EpgProgram, SUB_TITLE_MARK, subTitle, descriptionText, +25
-- `PlaylistAddressInput.kt`: playlistAddressPrefix(), completePlaylistAddress()
+- `PlaylistAddressInput.kt`: playlistAddressPrefix(), playlistAddressHttps(), withoutPlaylistAddressScheme(), completePlaylistAddress()
 - `PlaylistServerChanges.kt`: PlaylistServerChanges
 - `QualityGuess.kt`: QualityGuess
 - `SourceLookupReport.kt`: SourceLookupReport

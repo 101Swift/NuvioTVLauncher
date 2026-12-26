@@ -463,6 +463,7 @@
 <string name="launcher_settings_background_glow_desc">Behind Home while an app is highlighted: a dim glow in your theme\'s colors.</string>
 <string name="launcher_settings_background_artwork_desc">Behind Home while an app is highlighted: that app\'s own artwork, blurred.</string>
 <string name="launcher_settings_background_custom_desc">Behind Home while an app is highlighted: a picture of your own.</string>
+<string name="launcher_settings_background_none_desc">Behind Home while an app is highlighted: just the plain background.</string>
 <string name="launcher_settings_wallpaper_desc">An image from your TV\'s storage or a USB drive.</string>
 <string name="launcher_settings_choose">Choose</string>
 <string name="launcher_settings_icon_pack_desc">Icons from an icon pack app, for every app. Hold OK on an app to change just its icon.</string>

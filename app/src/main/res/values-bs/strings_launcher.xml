@@ -261,6 +261,7 @@
     <string name="launcher_settings_background_glow_desc">"Iza Početne dok je aplikacija označena: prigušen sjaj u bojama tvoje teme."</string>
     <string name="launcher_settings_background_artwork_desc">"Iza Početne dok je aplikacija označena: njena vlastita slika, zamućena."</string>
     <string name="launcher_settings_background_custom_desc">"Iza Početne dok je aplikacija označena: tvoja slika."</string>
+    <string name="launcher_settings_background_none_desc">"Iza Početne dok je aplikacija označena: samo obična pozadina."</string>
     <string name="launcher_settings_wallpaper_desc">"Slika iz memorije TV-a ili s USB diska."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikone iz aplikacije s paketom ikona, za sve aplikacije. Drži OK na aplikaciji da promijeniš samo njenu ikonu."</string>
     <string name="launcher_settings_now_playing_card_desc">"Šta svira, uz pusti/pauza i sljedeće, u gornjoj traci Početne pored Obavještenja."</string>

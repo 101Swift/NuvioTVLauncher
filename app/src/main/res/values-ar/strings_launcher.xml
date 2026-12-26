@@ -269,6 +269,7 @@
     <string name="launcher_settings_background_glow_desc">"خلف الرئيسية أثناء تحديد تطبيق: توهّج خافت بألوان السمة."</string>
     <string name="launcher_settings_background_artwork_desc">"خلف الرئيسية أثناء تحديد تطبيق: صورة ذلك التطبيق مموّهة."</string>
     <string name="launcher_settings_background_custom_desc">"خلف الرئيسية أثناء تحديد تطبيق: صورة من اختيارك."</string>
+    <string name="launcher_settings_background_none_desc">"خلف الرئيسية أثناء تحديد تطبيق: الخلفية العادية فقط."</string>
     <string name="launcher_settings_wallpaper_desc">"صورة من تخزين التلفزيون أو قرص USB."</string>
     <string name="launcher_settings_icon_pack_desc">"أيقونات من تطبيق حزمة أيقونات لكل التطبيقات. اضغط مطوّلًا على OK فوق تطبيق لتغيير أيقونته فقط."</string>
     <string name="launcher_settings_now_playing_card_desc">"ما يتم تشغيله، مع تشغيل/إيقاف مؤقت والتالي، في الشريط العلوي للرئيسية بجانب الإشعارات."</string>

@@ -267,6 +267,7 @@
     <string name="launcher_settings_background_glow_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: זוהר עמום בצבעי ערכת הנושא."</string>
     <string name="launcher_settings_background_artwork_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: הגרפיקה שלה, מטושטשת."</string>
     <string name="launcher_settings_background_custom_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: תמונה משלכם."</string>
+    <string name="launcher_settings_background_none_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: רק הרקע הרגיל."</string>
     <string name="launcher_settings_wallpaper_desc">"תמונה מאחסון הטלוויזיה או מכונן USB."</string>
     <string name="launcher_settings_icon_pack_desc">"סמלים מערכת סמלים, לכל האפליקציות. החזיקו OK על אפליקציה כדי לשנות רק את הסמל שלה."</string>
     <string name="launcher_settings_now_playing_card_desc">"מה שמתנגן, עם הפעלה/השהיה והבא, בסרגל העליון של מסך הבית ליד ההתראות."</string>

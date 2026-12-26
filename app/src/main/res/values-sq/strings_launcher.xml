@@ -262,6 +262,7 @@
     <string name="launcher_settings_background_glow_desc">"Pas Faqes kryesore kur një aplikacion theksohet: një shkëlqim i zbehtë me ngjyrat e temës."</string>
     <string name="launcher_settings_background_artwork_desc">"Pas Faqes kryesore kur një aplikacion theksohet: grafika e tij, e turbulluar."</string>
     <string name="launcher_settings_background_custom_desc">"Pas Faqes kryesore kur një aplikacion theksohet: një foto jotja."</string>
+    <string name="launcher_settings_background_none_desc">"Pas Faqes kryesore kur një aplikacion theksohet: vetëm sfondi i thjeshtë."</string>
     <string name="launcher_settings_wallpaper_desc">"Një imazh nga memoria e televizorit ose një disk USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikona nga një aplikacion me paketë ikonash, për çdo aplikacion. Mbaj OK mbi një aplikacion për të ndryshuar vetëm ikonën e tij."</string>
     <string name="launcher_settings_now_playing_card_desc">"Çfarë po luhet, me luaj/ndalo dhe tjetra, në shiritin e sipërm të Faqes kryesore pranë Njoftimeve."</string>

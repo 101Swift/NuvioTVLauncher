@@ -261,6 +261,7 @@
     <string name="launcher_settings_background_glow_desc">"Bakom Hem när en app är markerad: ett svagt sken i temats färger."</string>
     <string name="launcher_settings_background_artwork_desc">"Bakom Hem när en app är markerad: appens egen bild, suddig."</string>
     <string name="launcher_settings_background_custom_desc">"Bakom Hem när en app är markerad: en egen bild."</string>
+    <string name="launcher_settings_background_none_desc">"Bakom Hem när en app är markerad: bara den vanliga bakgrunden."</string>
     <string name="launcher_settings_wallpaper_desc">"En bild från TV:ns lagring eller en USB-enhet."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikoner från ett ikonpaket, för alla appar. Håll in OK på en app för att bara byta dess ikon."</string>
     <string name="launcher_settings_now_playing_card_desc">"Det som spelas, med spela/pausa och nästa, i Hems övre fält bredvid Aviseringar."</string>

@@ -258,6 +258,7 @@
     <string name="launcher_settings_background_glow_desc">"Bak Hjem mens en app er uthevet: en dempet glød i temaets farger."</string>
     <string name="launcher_settings_background_artwork_desc">"Bak Hjem mens en app er uthevet: appens egen illustrasjon, uskarp."</string>
     <string name="launcher_settings_background_custom_desc">"Bak Hjem mens en app er uthevet: ditt eget bilde."</string>
+    <string name="launcher_settings_background_none_desc">"Bak Hjem mens en app er uthevet: bare den vanlige bakgrunnen."</string>
     <string name="launcher_settings_wallpaper_desc">"Et bilde fra TV-ens lagring eller en USB-stasjon."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikoner fra en ikonpakkeapp, for alle apper. Hold OK på en app for å endre bare dens ikon."</string>
     <string name="launcher_settings_now_playing_card_desc">"Det som spilles, med spill av/pause og neste, i topplinjen på Hjem ved siden av Varsler."</string>

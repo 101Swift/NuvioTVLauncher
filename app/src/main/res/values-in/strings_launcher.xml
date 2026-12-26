@@ -262,6 +262,7 @@
     <string name="launcher_settings_background_glow_desc">"Di belakang Beranda saat aplikasi disorot: cahaya redup dalam warna tema Anda."</string>
     <string name="launcher_settings_background_artwork_desc">"Di belakang Beranda saat aplikasi disorot: gambar aplikasi itu sendiri, diburamkan."</string>
     <string name="launcher_settings_background_custom_desc">"Di belakang Beranda saat aplikasi disorot: gambar milik Anda."</string>
+    <string name="launcher_settings_background_none_desc">"Di belakang Beranda saat aplikasi disorot: hanya latar belakang polos."</string>
     <string name="launcher_settings_wallpaper_desc">"Gambar dari penyimpanan TV atau drive USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikon dari aplikasi paket ikon, untuk semua aplikasi. Tahan OK pada aplikasi untuk mengganti ikonnya saja."</string>
     <string name="launcher_settings_now_playing_card_desc">"Yang sedang diputar, dengan putar/jeda dan berikutnya, di bilah atas Beranda di samping Notifikasi."</string>

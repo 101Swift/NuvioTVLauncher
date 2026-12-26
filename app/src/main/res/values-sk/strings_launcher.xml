@@ -264,6 +264,7 @@
     <string name="launcher_settings_background_glow_desc">"Za Domov, kým je aplikácia zvýraznená: jemná žiara vo farbách témy."</string>
     <string name="launcher_settings_background_artwork_desc">"Za Domov, kým je aplikácia zvýraznená: jej vlastná grafika, rozmazaná."</string>
     <string name="launcher_settings_background_custom_desc">"Za Domov, kým je aplikácia zvýraznená: váš vlastný obrázok."</string>
+    <string name="launcher_settings_background_none_desc">"Za Domov, kým je aplikácia zvýraznená: len obyčajné pozadie."</string>
     <string name="launcher_settings_wallpaper_desc">"Obrázok z úložiska televízora alebo USB disku."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikony z balíka ikon pre všetky aplikácie. Podržaním OK na aplikácii zmeníte len jej ikonu."</string>
     <string name="launcher_settings_now_playing_card_desc">"Čo práve hrá, s prehrať/pozastaviť a ďalej, v hornej lište Domov vedľa Upozornení."</string>

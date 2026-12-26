@@ -265,6 +265,7 @@
     <string name="launcher_settings_background_glow_desc">"За главной, пока выделено приложение: мягкое свечение в цветах темы."</string>
     <string name="launcher_settings_background_artwork_desc">"За главной, пока выделено приложение: размытая обложка этого приложения."</string>
     <string name="launcher_settings_background_custom_desc">"За главной, пока выделено приложение: ваша картинка."</string>
+    <string name="launcher_settings_background_none_desc">"За главной, пока выделено приложение: только обычный фон."</string>
     <string name="launcher_settings_wallpaper_desc">"Картинка из памяти телевизора или с USB-накопителя."</string>
     <string name="launcher_settings_icon_pack_desc">"Значки из набора для всех приложений. Удерживайте OK на приложении, чтобы сменить только его значок."</string>
     <string name="launcher_settings_now_playing_card_desc">"Что сейчас играет, с паузой и переходом дальше, на верхней панели главной рядом с уведомлениями."</string>

@@ -264,6 +264,7 @@
     <string name="launcher_settings_background_glow_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: உங்கள் தீம் நிறங்களில் மங்கலான ஒளிர்வு."</string>
     <string name="launcher_settings_background_artwork_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: அந்த ஆப்பின் சொந்தப் படம், மங்கலாக."</string>
     <string name="launcher_settings_background_custom_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: உங்கள் சொந்தப் படம்."</string>
+    <string name="launcher_settings_background_none_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: எளிய பின்னணி மட்டும்."</string>
     <string name="launcher_settings_wallpaper_desc">"டிவியின் சேமிப்பகம் அல்லது USB டிரைவில் உள்ள படம்."</string>
     <string name="launcher_settings_icon_pack_desc">"ஐகான் பேக் ஆப்பின் ஐகான்கள், எல்லா ஆப்ஸுக்கும். ஒரு ஆப்பின் ஐகானை மட்டும் மாற்ற அதில் OK அழுத்திப் பிடிக்கவும்."</string>
     <string name="launcher_settings_now_playing_card_desc">"இயங்குவது, இயக்கு/நிறுத்து மற்றும் அடுத்து பொத்தான்களுடன், முகப்பின் மேல் பட்டியில் அறிவிப்புகளின் அருகில்."</string>

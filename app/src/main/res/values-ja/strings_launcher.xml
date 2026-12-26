@@ -263,6 +263,7 @@
     <string name="launcher_settings_background_glow_desc">"アプリを選択中のホームの背後：テーマカラーの柔らかなグロー。"</string>
     <string name="launcher_settings_background_artwork_desc">"アプリを選択中のホームの背後：そのアプリのアートワークをぼかしたもの。"</string>
     <string name="launcher_settings_background_custom_desc">"アプリを選択中のホームの背後：自分の画像。"</string>
+    <string name="launcher_settings_background_none_desc">"アプリを選択中のホームの背後：無地の背景のみ。"</string>
     <string name="launcher_settings_wallpaper_desc">"テレビのストレージかUSBドライブの画像。"</string>
     <string name="launcher_settings_icon_pack_desc">"アイコンパックのアイコンを全アプリに使います。1つだけ変えるには、そのアプリでOKを長押しします。"</string>
     <string name="launcher_settings_now_playing_card_desc">"ホーム上部のバーの「通知」の横に、再生中のものを再生/一時停止、次へのボタンとともに表示します。"</string>

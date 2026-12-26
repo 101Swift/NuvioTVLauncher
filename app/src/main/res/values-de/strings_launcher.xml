@@ -260,6 +260,7 @@
     <string name="launcher_settings_background_glow_desc">"Hinter der Startseite, während eine App markiert ist: ein sanftes Leuchten in den Farben deines Designs."</string>
     <string name="launcher_settings_background_artwork_desc">"Hinter der Startseite, während eine App markiert ist: das unscharfe Bild dieser App."</string>
     <string name="launcher_settings_background_custom_desc">"Hinter der Startseite, während eine App markiert ist: ein eigenes Bild."</string>
+    <string name="launcher_settings_background_none_desc">"Hinter der Startseite, während eine App markiert ist: nur der schlichte Hintergrund."</string>
     <string name="launcher_settings_wallpaper_desc">"Ein Bild aus dem Speicher des Fernsehers oder von einem USB-Laufwerk."</string>
     <string name="launcher_settings_icon_pack_desc">"Symbole aus einer Symbolpaket-App, für jede App. Halte OK auf einer App, um nur ihr Symbol zu ändern."</string>
     <string name="launcher_settings_now_playing_card_desc">"Was gerade läuft, mit Wiedergabe/Pause und Weiter, in der oberen Leiste der Startseite neben den Benachrichtigungen."</string>

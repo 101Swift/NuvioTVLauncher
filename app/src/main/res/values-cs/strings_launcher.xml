@@ -265,6 +265,7 @@
     <string name="launcher_settings_background_glow_desc">"Za domovskou stránkou, když je aplikace zvýrazněná: tlumená záře v barvách motivu."</string>
     <string name="launcher_settings_background_artwork_desc">"Za domovskou stránkou, když je aplikace zvýrazněná: rozostřená grafika té aplikace."</string>
     <string name="launcher_settings_background_custom_desc">"Za domovskou stránkou, když je aplikace zvýrazněná: váš vlastní obrázek."</string>
+    <string name="launcher_settings_background_none_desc">"Za domovskou stránkou, když je aplikace zvýrazněná: jen obyčejné pozadí."</string>
     <string name="launcher_settings_wallpaper_desc">"Obrázek z úložiště TV nebo z USB disku."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikony z aplikace s balíčkem ikon pro všechny aplikace. Podržením OK na aplikaci změníte jen její ikonu."</string>
     <string name="launcher_settings_now_playing_card_desc">"Co hraje, s přehráním/pozastavením a další skladbou, v horní liště domovské stránky vedle Oznámení."</string>

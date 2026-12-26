@@ -265,6 +265,7 @@
     <string name="launcher_settings_background_glow_desc">"Dietro la Home mentre un\'app è evidenziata: un bagliore tenue nei colori del tuo tema."</string>
     <string name="launcher_settings_background_artwork_desc">"Dietro la Home mentre un\'app è evidenziata: la grafica di quell\'app, sfocata."</string>
     <string name="launcher_settings_background_custom_desc">"Dietro la Home mentre un\'app è evidenziata: un\'immagine tua."</string>
+    <string name="launcher_settings_background_none_desc">"Dietro la Home mentre un\'app è evidenziata: solo lo sfondo semplice."</string>
     <string name="launcher_settings_wallpaper_desc">"Un\'immagine dalla memoria della TV o da un\'unità USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Icone da un\'app di pacchetti di icone, per ogni app. Tieni premuto OK su un\'app per cambiare solo la sua."</string>
     <string name="launcher_settings_now_playing_card_desc">"Ciò che è in riproduzione, con riproduci/pausa e successivo, nella barra superiore della Home accanto alle Notifiche."</string>

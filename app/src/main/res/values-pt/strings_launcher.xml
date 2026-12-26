@@ -254,6 +254,7 @@
     <string name="launcher_settings_background_glow_desc">"Atrás do Início enquanto um app está destacado: um brilho suave nas cores do seu tema."</string>
     <string name="launcher_settings_background_artwork_desc">"Atrás do Início enquanto um app está destacado: a arte do próprio app, desfocada."</string>
     <string name="launcher_settings_background_custom_desc">"Atrás do Início enquanto um app está destacado: uma imagem sua."</string>
+    <string name="launcher_settings_background_none_desc">"Atrás do Início enquanto um app está destacado: só o fundo liso."</string>
     <string name="launcher_settings_wallpaper_desc">"Uma imagem do armazenamento da TV ou de uma unidade USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Ícones de um app de pacote de ícones, para todos os apps. Segure OK em um app para trocar só o ícone dele."</string>
     <string name="launcher_settings_now_playing_card_desc">"O que está tocando, com reproduzir/pausar e próxima, na barra superior do Início, ao lado de Notificações."</string>
