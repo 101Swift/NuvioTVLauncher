@@ -54,6 +54,16 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeLabel.kt`: NUTUBE_LABEL, sidebarLabelText(), sidebarLabelInline()
 - `StartupSplashOverlay.kt`: StartupSplashOverlay()
 
+## tv/alerts
+
+- `AlertPlan.kt`: PlannedAlert, AlertPlan, AlertPlanner
+- `AlertPoster.kt`: AlertPoster
+- `AlertScores.kt`: WatchedGame, ScoreNews, AlertScores
+- `AlertSettings.kt`: AlertKind, AlertSettings, AlertStore
+- `AlertSources.kt`: AlertEntryPoint, AlertSources
+- `AlertWakeups.kt`: AlertReceiver, AlertCheckJob
+- `PhoneAlerts.kt`: PhoneAlerts
+
 ## tv/cameras
 
 - `CameraPhoneServer.kt`: CameraPhoneServer, checkHomeAssistant()
@@ -557,6 +567,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/livetv/ui
 
 - `GuideBackdropColors.kt`: GuideBackdropColors
+- `GuidePhoneDrag.kt`: GuidePhoneDrag, rememberGuidePhoneDrag(), guidePhoneDrag()
 - `GuidePhonePreview.kt`: GuidePhonePreviewRoom(), GuidePhonePreviewButtons()
 - `GuideRowFocus.kt`: GuideRowFocus, guideRowFocus(), rememberGuideRowFocus()
 - `HomeCardSize.kt`: HomeCardSizeEntryPoint, rememberHomeWideCardSize(), homeWideCardSize()
@@ -1014,6 +1025,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `MyThemesDialog.kt`: madeBy(), MyThemesDialog(), MyThemesMenu()
 - `MyThemesViewModel.kt`: ThemeUpload, MyThemesViewModel
+- `NotificationsSettingsContent.kt`: NotificationsSettingsContent()
 - `NowPlayingControlsDialog.kt`: NowPlayingControlsDialog()
 - `OrderEditor.kt`
 - `PageCardSettings.kt`: PageCardSettings()
@@ -1090,6 +1102,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/youtube
 
+- `NuTubeAlertFeed.kt`: NuTubeAlertFeed
 - `NuTubeBackground.kt`: NuTubeBackground, NuTubeBackgroundPlayerHooks()
 - `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_EDGE, rememberNuTubeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
 - `NuTubeChannelPage.kt`: NuTubeChannel, wideBanner(), loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), channelRows(), NuTubeChannelBackdrop(), NuTubeChannelHeader(), toggleChannelPin()
@@ -1098,6 +1111,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeColors.kt`: NuTubeColors
 - `NuTubeComments.kt`: CommentsBackground, CommentRow, CommentTaps, CommentItemRow(), MoreRepliesRow(), CommentsSortBar()
 - `NuTubeCommentsSheet.kt`: SheetLine, sheetLines(), NuTubeCommentsSheet(), NuTubeCommentsCard()
+- `NuTubeDownloadLinks.kt`: NuTubeDownloadLinks
 - `NuTubeFullScreenDrag.kt`: NuTubeShrink, nuTubeBackdrop(), nuTubeFullScreenDrag()
 - `NuTubeHandoff.kt`: NuTubeHandoff, nuTubePageUnder(), NuTubePageCopy()
 - `NuTubeHistoryMenu.kt`: isHistory, isInHistoryRow(), menuRemoveFromHistory()
@@ -1184,6 +1198,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SideMenuLayoutTest.kt`: SideMenuLayoutTest
 - `SidebarFocusRecoveryTest.kt`: SidebarFocusRecoveryTest
 - `StartupSplashOverlayTest.kt`: StartupSplashOverlayTest
+
+## app/src/test/java/com/nuvio/tv/alerts
+
+- `PhoneAlertsTest.kt`: PhoneAlertsTest
 
 ## app/src/test/java/com/nuvio/tv/cameras
 
@@ -1402,6 +1420,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/ui
 
+- `GuidePhoneDragTest.kt`: GuidePhoneDragTest
 - `PlainErrorTest.kt`: PlainErrorTest
 
 ## app/src/test/java/com/nuvio/tv/mobile
@@ -1580,6 +1599,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeChannelsTabTest.kt`: NuTubeChannelsTabTest
 - `NuTubeCommentThreadsTest.kt`: NuTubeCommentThreadsTest
 - `NuTubeCommentsTest.kt`: NuTubeCommentsTest
+- `NuTubeDownloadLinksTest.kt`: NuTubeDownloadLinksTest
 - `NuTubeHeaderRowsTest.kt`: NuTubeHeaderRowsTest
 - `NuTubeLiveWindowTest.kt`: NuTubeLiveWindowTest
 - `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
@@ -2982,7 +3002,7 @@ shared helpers: `docs/HELPERS.md`.
 - `VodBrowseCache.kt`: VodBrowseCache
 - `VodContinueTwins.kt`: VodContinueTwins
 - `VodDownloadFiles.kt`: VodDownloadError, VodDownloadFiles
-- `VodDownloadHttp.kt`: openVodFile(), probeVodFileSize()
+- `VodDownloadHttp.kt`: openVodFile(), openStreamPart(), probeVodFileSize()
 - `VodDownloadMedia.kt`: safeVodFileTitle(), vodFileExtension(), vodIsManifest(), copyVodVideo()
 - `VodDownloadRecovery.kt`: VodValidator, vodValidator(), VodResume, VodWriteFailure, VodReadFailure, VodHttpFailure, vodRead(), vodReason(), retryVodTransfer()
 - `VodDownloadService.kt`: VodDownloadService
