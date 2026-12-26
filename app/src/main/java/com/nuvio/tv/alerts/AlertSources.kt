@@ -152,8 +152,16 @@ internal class AlertSources(private val context: Context) {
     }
 
     companion object {
-        /** The videos in [list] that [seen] doesn't have; none when nothing was ever seen. */
+        /**
+         * The videos at the top of [list] (newest first) that [seen] doesn't have; none when nothing was ever seen. YouTube leaves
+         * some out one time and lists them the next: below [KNOWN_ABOVE] known ones, an unknown one is an old video.
+         */
         internal fun unseen(list: List<NuTubeAlertFeed.Video>, seen: List<String>?): List<NuTubeAlertFeed.Video> =
-            if (seen == null) emptyList() else seen.toHashSet().let { known -> list.filter { it.id !in known } }
+            if (seen == null) emptyList() else seen.toHashSet().let { known ->
+                var above = 0
+                list.takeWhile { if (it.id in known) above++; above < KNOWN_ABOVE }.filter { it.id !in known }
+            }
+
+        private const val KNOWN_ABOVE = 3
     }
 }

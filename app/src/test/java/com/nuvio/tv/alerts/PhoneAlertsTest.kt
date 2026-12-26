@@ -107,6 +107,11 @@ class PhoneAlertsTest {
         assertEquals(listOf("b"), AlertSources.unseen(list, listOf("a")).map { it.id })
     }
 
+    @Test fun anOldVideoYouTubeLeftOutBeforeIsNotNews() {
+        val list = listOf("new", "a", "b", "c", "old", "d").map { NuTubeAlertFeed.Video(it, it, null, null) }
+        assertEquals(listOf("new"), AlertSources.unseen(list, listOf("a", "b", "c", "d")).map { it.id })
+    }
+
     // ---- scores
 
     private val epl = "soccer/eng.1"

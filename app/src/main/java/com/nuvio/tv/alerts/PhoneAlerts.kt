@@ -60,14 +60,15 @@ object PhoneAlerts {
     fun start(app: Application) {
         if (!MobileMode.isPhoneDevice(app)) return
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
-            override fun onActivityStarted(activity: Activity) { showing++ }
-            override fun onActivityStopped(activity: Activity) {
+            // Not "started": a video in Android's small window keeps that up while another app is in use.
+            override fun onActivityResumed(activity: Activity) { showing++ }
+            override fun onActivityPaused(activity: Activity) {
                 showing = (showing - 1).coerceAtLeast(0)
                 if (showing == 0 && AlertStore.now(app).on) scope.launch { left(app) }
             }
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
-            override fun onActivityResumed(activity: Activity) = Unit
-            override fun onActivityPaused(activity: Activity) = Unit
+            override fun onActivityStarted(activity: Activity) = Unit
+            override fun onActivityStopped(activity: Activity) = Unit
             override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
             override fun onActivityDestroyed(activity: Activity) = Unit
         })

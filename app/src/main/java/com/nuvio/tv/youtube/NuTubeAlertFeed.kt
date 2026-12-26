@@ -24,7 +24,7 @@ object NuTubeAlertFeed {
     private fun video(i: MediaItem): Video? {
         val id = i.videoId ?: return null
         if (i.type == MediaItem.TYPE_CHANNEL || i.type == MediaItem.TYPE_PLAYLIST || i.isShorts || i.isUpcoming) return null
-        return Video(id, i.title.orEmpty(), i.channelId, i.author)
+        return Video(id, i.title.orEmpty(), i.channelId, i.author?.substringBefore(" • "))
     }
 
     /** The channels subscribed to, id to name, by name; null when signed out or YouTube didn't answer. */
