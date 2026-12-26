@@ -539,7 +539,7 @@ fun AdvancedSettingsContent(
                 val rememberLastProfileEnabled by profileManager.rememberLastProfileEnabled.collectAsState()
                 SettingsToggleRow(
                     title = stringResource(R.string.advanced_remember_last_profile),
-                    subtitle = stringResource(R.string.advanced_remember_last_profile_subtitle),
+                    subtitle = stringResource(if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) R.string.phone_last_profile_sub else R.string.advanced_remember_last_profile_subtitle),
                     checked = rememberLastProfileEnabled,
                     onToggle = {
                         scope.launch {
