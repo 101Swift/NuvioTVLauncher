@@ -548,6 +548,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SetupStore.kt`: DriveSave, DriveCopy, SetupStore
 - `SetupVault.kt`: SetupJoin, SetupApproval, SetupVault
 - `SetupVaultDialogs.kt`: SyncDialog(), SetupJoinDialog(), SetupApproveDialog(), SetupCodeDialog(), SetupDevicesDialog(), SetupMovedDialog()
+- `VpnListGuard.kt`: VpnListGuard
 
 ## tv/livetv/thumbs
 
