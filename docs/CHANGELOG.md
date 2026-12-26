@@ -12,6 +12,7 @@ Everything since 1.3.0-beta.2.
 - A source that doesn't start makes way for the next best one by itself. It was a setting that was off; it is on now, and you can turn it off (Settings › Playback).
 - Best Match skips dead links while the title's page is open, however many there are, and gets the best one that works ready. When one site's links are dead, your other add-ons come before the rest of its mirrors.
 - Load Before Play also works for add-ons that give plain web links, not only for links marked as ready.
+- Button Mapper: a remote button can be Previous Channel. It switches back to the channel you watched before; outside Live TV it opens the last channel you watched.
 - nuTube: a short video no longer shows "This Link Isn't Working".
 - Live TV on an upright phone: drag the channel up for full screen or down to the small window, as nuTube, movies and shows do.
 - Phones and tablets: notifications (Settings › Notifications) for new episodes of shows whose bell you rang, new nuTube videos, reminders, games about to start, score alerts, and finished recordings and downloads. All off until you turn them on, each with its own switch, and with Quiet Hours.
