@@ -651,7 +651,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSourcesLayout.kt`: MobileSourcesLayout(), mobileSourcesPadding()
 - `MobileStatusBar.kt`: rememberStatusBarShown(), KeepStatusBar()
 - `MobileStatusBarRoom.kt`: LocalStatusBarRoom, behindStatusBar(), pageBackground()
-- `MobileTabSwipe.kt`: tabStep(), TabPull, mobileTabSwipe()
+- `MobileTabSwipe.kt`: tabStep(), TabPull, TabsComing, mobileTabSwipe()
 - `MobileThemeMaker.kt`: MobileThemeMaker()
 - `MobileTopLine.kt`: MobileTopLine()
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
@@ -1451,6 +1451,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
 - `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest
 - `MobileStatusBarTest.kt`: MobileStatusBarTest
+- `MobileTabSwipeQuickTest.kt`: MobileTabSwipeQuickTest
 - `MobileTabSwipeTest.kt`: MobileTabSwipeTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest

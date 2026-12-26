@@ -1231,10 +1231,8 @@ private fun LiveTvGuideScreenBody(
             LiveTvSearchBridge.origin.value = LiveTvSearchBridge.GUIDE
             onOpenNuvioSearch()
         } else {
-            if (g.id != ui.selectedGroupId) {
-                viewModel.selectGroup(g.id)
-                row = 0
-            }
+            viewModel.selectGroup(g.id) // Also the group on the screen: another may be on its way
+            if (g.id != ui.selectedGroupId) row = 0
             resetToNow()
             groupsOpen = false
             nameFocus = settings.browseByChannelName
