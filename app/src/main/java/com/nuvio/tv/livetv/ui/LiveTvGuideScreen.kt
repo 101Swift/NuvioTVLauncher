@@ -2004,7 +2004,7 @@ private fun LiveTvGuideScreenBody(
                                     else -> false
                                 }
                             }
-                            .spokenGuideCursor(focusedChannel?.takeIf { gridFocused }?.let(::guideChannelName), focusedBlock, settings.use24HourClock, hidden = if (visibilityMode) focusedChannel?.key in pendingHidden else null, picked = copyPickMode && focusedChannel?.key in copyPicked, moving = reorderKey != null && reorderKey == focusedChannel?.key).focusable()
+                            .spokenGuideCursor(focusedChannel?.takeIf { gridFocused }?.let(::guideChannelName), focusedBlock, settings.use24HourClock, hidden = if (visibilityMode) focusedChannel?.key in pendingHidden else null, picked = copyPickMode && focusedChannel?.key in copyPicked, moving = reorderKey != null && reorderKey == focusedChannel?.key).focusable().then(if (phoneList) Modifier.guidePhoneGroupSwipe(ui.groups, ui.selectedGroupId, pickGroup) else Modifier)
                     ) {
                         when {
                             !ui.hasSources -> EmptyGuideMessage(

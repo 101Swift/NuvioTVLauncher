@@ -14,6 +14,7 @@ Everything since 1.3.0-beta.2.
 - Load Before Play also works for add-ons that give plain web links, not only for links marked as ready.
 - Button Mapper: a remote button can be Previous Channel. It switches back to the channel you watched before; outside Live TV it opens the last channel you watched.
 - nuTube: a short video no longer shows "This Link Isn't Working".
+- Live TV on an upright phone: swipe the channel list left or right to go to the next or previous group (#123).
 - Live TV on an upright phone: drag the channel up for full screen or down to the small window, as nuTube, movies and shows do.
 - Phones and tablets: notifications (Settings › Notifications) for new episodes of shows whose bell you rang, new nuTube videos, reminders, games about to start, score alerts, and finished recordings and downloads. All off until you turn them on, each with its own switch, and with Quiet Hours.
 - Music and nuTube in the background: they no longer stop after about 30 seconds where YouTube refuses a stream's links. New links are fetched another way and it plays on.
