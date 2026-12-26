@@ -409,7 +409,7 @@ internal fun NavGraphBuilder.playerDestination(
 
         // TV: the row of other videos under the player's buttons
         val moreVideos = androidx.compose.runtime.remember(ytState.related) { com.nuvio.tv.youtube.playerRowVideos(ytState.related) }
-        val moreVideosRow = if (upNextVideoId == null || youtubeVm == null || musicVideo) null else com.nuvio.tv.youtube.NuTubePlayerRowSource(moreVideos, ytPlayerVm::loadRelated) { item ->
+        val moreVideosRow = if (upNextVideoId == null || youtubeVm == null || musicVideo) null else com.nuvio.tv.youtube.NuTubePlayerRowSource(moreVideos, ytPlayerVm::loadRelated, ytState.relatedRows, ytPlayerVm::loadMoreRelated) { item ->
             youtubeVm.start(item, ytState.related) { picked ->
                 navController.navigate(youtubeStartRoute(picked)) { popUpTo(backStackEntry.destination.id) { inclusive = true } }
             }

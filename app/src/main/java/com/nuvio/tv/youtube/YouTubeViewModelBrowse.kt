@@ -29,7 +29,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab, keepShowing: Boolean = false) {
         tabCache[leaving.tab] = leaving to android.os.SystemClock.elapsedRealtime()
     }
     backStack.clear()
-    filtersOn = tab != YtTab.HISTORY && tab != YtTab.SHORTS
+    filtersOn = tab.isFiltered
     channelBlockOn = true
     YouTubeSettings.setLastTab(context, tab)
     val cached = tabCache[tab]?.takeIf {
@@ -68,6 +68,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab, keepShowing: Boolean = false) {
             YtTab.SPORTS -> rows(content.sportsObserve.blockingFirst())
             YtTab.SUBSCRIPTIONS -> subscriptionsFeed()
             YtTab.SHORTS -> grid(content.shortsObserve.blockingFirst())
+            YtTab.LIBRARY -> youRows(whole = true)
             YtTab.HISTORY -> grid(content.historyObserve.blockingFirst())
             YtTab.PLAYLISTS -> grid(content.playlistsObserve.blockingFirst())
         }

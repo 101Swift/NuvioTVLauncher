@@ -28,7 +28,14 @@ import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** Other videos for the row under a nuTube video's buttons, and what picking one does. */
-class NuTubePlayerRowSource(val videos: List<YtItem>, val onLoad: () -> Unit, val onPlay: (YtItem) -> Unit)
+class NuTubePlayerRowSource(
+    val videos: List<YtItem>,
+    val onLoad: () -> Unit,
+    /** The same videos and more, row by row, for the page Down opens (NuTubeRelatedPage.kt). */
+    val rows: List<YtRow> = emptyList(),
+    val onLoadMore: (YtRow) -> Unit = {},
+    val onPlay: (YtItem) -> Unit
+)
 
 /** Set round the player of a nuTube video; null for everything else it plays. */
 val LocalNuTubePlayerRow = staticCompositionLocalOf<NuTubePlayerRowSource?> { null }
@@ -38,7 +45,8 @@ internal fun playerRowVideos(related: List<YtItem>): List<YtItem> = related.filt
 
 /**
  * TV: more videos under the player's buttons, as YouTube has them. Their tops peek over the edge of the screen; Down
- * from the buttons brings the row up, and it is gone through with the remote while the video plays on. Up goes back.
+ * from the buttons brings the row up, and it is gone through with the remote while the video plays on. Up goes back,
+ * Down once more opens the whole page of them.
  */
 @Composable
 internal fun NuTubePlayerRow(source: NuTubePlayerRowSource, firstCard: FocusRequester, buttons: FocusRequester, onFocused: () -> Unit) {
@@ -46,6 +54,8 @@ internal fun NuTubePlayerRow(source: NuTubePlayerRowSource, firstCard: FocusRequ
     if (source.videos.isEmpty()) return
     var open by remember { mutableStateOf(false) }
     var menuFor by remember { mutableStateOf<YtItem?>(null) }
+    var page by remember { mutableStateOf(false) }
+    if (page) NuTubeRelatedPage(source, onFocused) { page = false }
     menuFor?.let { NuTubeQueueMenu(it) { menuFor = null } }
     val height by animateDpAsState(if (open) OPEN_HEIGHT else PEEK_HEIGHT, tween(260), label = "moreVideos") // theme-check: ok: an animation label, not shown
     // Closed, the highlighted button's name stands over the row.
@@ -70,7 +80,7 @@ internal fun NuTubePlayerRow(source: NuTubePlayerRowSource, firstCard: FocusRequ
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
         ) {
             itemsIndexed(source.videos, key = { _, it -> it.uniqueKey() }) { i, item ->
-                Box(Modifier.onFocusChanged { if (it.hasFocus) onFocused() }) {
+                Box(Modifier.onFocusChanged { if (it.hasFocus) onFocused() }.onDownKey { if (source.rows.isNotEmpty()) page = true }) {
                     RecommendationCard(
                         title = item.title,
                         detail = cardInfoLines(item).toList().filterNot { it.isNullOrBlank() }.joinToString("  ·  "),

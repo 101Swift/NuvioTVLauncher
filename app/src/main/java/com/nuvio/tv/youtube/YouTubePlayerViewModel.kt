@@ -126,7 +126,9 @@ data class YtPlayerState(
     val posting: Boolean = false,
     /** YouTube's suggestions for the video on now, for the panel's Related list. */
     val related: List<YtItem> = emptyList(),
-    val relatedLoading: Boolean = false
+    val relatedLoading: Boolean = false,
+    /** The same videos in the rows YouTube sent them in, for the TV's page of them (NuTubeRelatedPage.kt). */
+    val relatedRows: List<YtRow> = emptyList()
 )
 
 /**
@@ -458,17 +460,18 @@ class YouTubePlayerViewModel @Inject constructor(
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching {
-                    media.getMetadata(id)?.suggestions.orEmpty()
-                        .flatMap { it.mediaItems.orEmpty() }
-                        .mapNotNull { it.toRelated() }
-                        .filter { it.videoId != id }
+                    media.getMetadata(id)?.suggestions.orEmpty().map { group ->
+                        val items = group.mediaItems.orEmpty().mapNotNull { it.toRelated() }.filter { it.videoId != id }
+                        YtRow(group.title.orEmpty(), items, group, group.nextPageKey != null)
+                    }
                 }
             }
             if (gen != relatedGen) return@launch
             _state.update { s ->
                 s.copy(
                     relatedLoading = false,
-                    related = result.getOrNull().orEmpty().distinctBy { item ->
+                    relatedRows = relatedPageRows(result.getOrNull().orEmpty()),
+                    related = result.getOrNull().orEmpty().flatMap { it.items }.distinctBy { item ->
                         when (item.kind) {
                             YtKind.CHANNEL -> "c:" + (item.channelId ?: item.title)
                             else -> "v:" + (item.videoId ?: item.title)
@@ -482,8 +485,22 @@ class YouTubePlayerViewModel @Inject constructor(
 
     fun clearRelated() {
         relatedGen++
-        _state.update { it.copy(related = emptyList(), relatedLoading = false) }
+        _state.update { it.copy(related = emptyList(), relatedRows = emptyList(), relatedLoading = false) }
     }
+
+    /** The next page of the related page's [row], when the remote gets near its end. */
+    fun loadMoreRelated(row: YtRow) {
+        val group = row.group ?: return
+        if (!row.canLoadMore || !relatedAsked.add(group)) return
+        val gen = relatedGen
+        viewModelScope.launch {
+            val next = withContext(Dispatchers.IO) { runCatching { service.contentService.continueGroupObserve(group).blockingFirst() }.getOrNull() }
+            if (gen != relatedGen) return@launch
+            val more = next?.mediaItems.orEmpty().mapNotNull { it.toRelated() }.filter { it.videoId != videoId }
+            _state.update { s -> s.copy(relatedRows = s.relatedRows.withMore(group, more, next)) }
+        }
+    }
+    private val relatedAsked = java.util.Collections.synchronizedSet(HashSet<com.liskovsoft.mediaserviceinterfaces.data.MediaGroup>())
 
     private fun MediaItem.toRelated(): YtItem? {
         if (type == MediaItem.TYPE_CHANNEL) {

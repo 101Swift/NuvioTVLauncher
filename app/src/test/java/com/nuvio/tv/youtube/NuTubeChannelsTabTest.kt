@@ -31,6 +31,13 @@ class NuTubeChannelsTabTest {
     }
 
     @Test
+    @Config(qualifiers = "television")
+    fun `a new tab joins a saved order where it belongs`() {
+        saved().edit().putString("tab_order", "MUSIC,SUBSCRIPTIONS,HOME").commit()
+        assertEquals(listOf(YtTab.MUSIC, YtTab.SUBSCRIPTIONS, YtTab.LIBRARY, YtTab.HISTORY, YtTab.PLAYLISTS), YouTubeSettings.tabOrder(context).filter { it != YtTab.LIVE && it != YtTab.GAMING && it != YtTab.NEWS && it != YtTab.SPORTS && it != YtTab.SHORTS && it != YtTab.HOME })
+    }
+
+    @Test
     fun `it stays hidden for someone who had hidden both`() {
         saved().edit().putStringSet("hidden_tabs", setOf("SUBSCRIPTIONS", "CHANNELS")).commit()
         assertFalse(YtTab.SUBSCRIPTIONS in showing())

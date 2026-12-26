@@ -174,14 +174,18 @@ object YouTubeSettings {
         prefs(context).edit().putStringSet(KEY_HIDDEN_TABS, next).apply()
     }
 
-    /** Every tab in the order you've set. Tabs added in a later version go on the end. */
+    /** Every tab in the order you've set. A tab added in a later version comes after the one it follows by default. */
     fun tabOrder(context: Context): List<YtTab> {
         val saved = prefs(context).getString(KEY_TAB_ORDER, null)
             ?.split(',')
             ?.mapNotNull { name -> YtTab.entries.firstOrNull { it.name == name } }
             .orEmpty()
             .distinct()
-        return saved + YtTab.entries.filter { it !in saved }
+        val all = YtTab.entries.filter { it !in saved }.fold(saved) { order, tab ->
+            val after = YtTab.entries.getOrNull(tab.ordinal - 1)?.let(order::indexOf) ?: -1
+            order.take(after + 1) + tab + order.drop(after + 1)
+        }
+        return if (com.nuvio.tv.mobile.MobileMode.isPhoneDevice(context)) all - YtTab.LIBRARY else all
     }
 
     fun setTabOrder(context: Context, order: List<YtTab>) =

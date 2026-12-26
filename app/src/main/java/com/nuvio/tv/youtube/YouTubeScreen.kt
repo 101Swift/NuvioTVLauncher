@@ -238,6 +238,8 @@ fun YouTubeScreen(
     // (Down used to jump past it to the rows, so pinned playlists couldn't be reached with the remote.)
     val pinnedShown = (pinnedPlaylists.isNotEmpty() || pinnedChannels.isNotEmpty()) && state.subTitle == null
     val pinnedFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    val libraryShown = state.tab == YtTab.LIBRARY && state.subTitle == null && state.signedIn
+    val libraryFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     unpinChannel?.let { pin ->
         com.nuvio.tv.ui.components.NuvioMenuDialog(title = pin.name, onDismiss = { unpinChannel = null }) {
             com.nuvio.tv.ui.components.NuvioMenuRow(stringResource(R.string.nutube_pinned_unpin), onClick = {
@@ -405,7 +407,7 @@ fun YouTubeScreen(
                                         focusRequester = if (state.tab == tab) selectedTabFocus else null,
                                         upFocusRequester = search.iconFocus,
                                         downFocusRequester = tabsDownFocus,
-                                        onDownKey = if (pinnedShown) ({ runCatching { pinnedFocus.requestFocus() }; Unit }) else focusFeedFromTabs,
+                                        onDownKey = if (pinnedShown || libraryShown) ({ runCatching { (if (pinnedShown) pinnedFocus else libraryFocus).requestFocus() }; Unit }) else focusFeedFromTabs,
                                         onLongClick = { tabMenu = tab },
                                         modifier = Modifier.youTubeTabCarried(tab, tabs, tabMove) { tabs = it }
                                     ) {
@@ -451,14 +453,18 @@ fun YouTubeScreen(
                 playlists = pinnedPlaylists,
                 firstFocus = pinnedFocus,
                 upFocus = selectedTabFocus,
-                downFocus = tabsDownFocus,
-                onDown = focusFeedFromTabs,
+                downFocus = if (libraryShown) libraryFocus else tabsDownFocus,
+                onDown = if (libraryShown) ({ runCatching { libraryFocus.requestFocus() }; Unit }) else focusFeedFromTabs,
                 onUnpinChannel = { unpinChannel = it },
                 onOpenChannel = { collapseSearch(); viewModel.openChannel(it.id, it.name) },
                 onOpenPlaylist = { id, title -> collapseSearch(); viewModel.openPlaylistById(id, title) }
             )
         }
         if (!upright) LineUnderHeader(pinnedShown && !scrolledDown, pinnedLine)
+        // The Library's own lists, whole.
+        if (!upright) LineUnderHeader(libraryShown && !scrolledDown) {
+            NuTubeLibraryLine(libraryFocus, if (pinnedShown) pinnedFocus else selectedTabFocus, if (state.isEmpty) null else firstCardFocus, onDownloads) { collapseSearch(); viewModel.openYours(it) }
+        }
 
         // A search's filter chips, as YouTube has them. Picking one swaps the results in place.
         state.search?.let { found -> LineUnderHeader(!scrolledDown) {
@@ -501,7 +507,7 @@ fun YouTubeScreen(
             // Up from the first row should land on the tab that's actually selected, not
             // whichever tab happens to sit under the card by geometry. A channel or playlist
             // has no selected tab, so there is nothing to point at then.
-            tabsFocus = if (state.subTitle == null) (if (pinnedShown && !scrolledDown) pinnedFocus else selectedTabFocus)
+            tabsFocus = if (state.subTitle == null) (if (libraryShown && !scrolledDown) libraryFocus else if (pinnedShown && !scrolledDown) pinnedFocus else selectedTabFocus)
                 else if (state.search != null) searchFilterFocus
                 else if (state.channel != null) channelHeaderFocus else null, // Fork: Up to the channel's buttons
             firstCardFocus = firstCardFocus,

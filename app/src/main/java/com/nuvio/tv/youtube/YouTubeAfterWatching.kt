@@ -17,7 +17,7 @@ import com.nuvio.tv.youtube.YouTubeViewModel.Companion.TAG
  */
 
 /** The tabs whose page depends on what you've watched. */
-private val WATCH_DEPENDENT_TABS = setOf(YtTab.SUBSCRIPTIONS, YtTab.HISTORY, YtTab.PLAYLISTS)
+private val WATCH_DEPENDENT_TABS = setOf(YtTab.SUBSCRIPTIONS, YtTab.LIBRARY, YtTab.HISTORY, YtTab.PLAYLISTS)
 
 /** How long these tabs' saved pages are shown before they're loaded again (other tabs keep theirs for an hour). */
 private const val WATCH_DEPENDENT_MAX_AGE_MS = 5 * 60 * 1000L
@@ -40,6 +40,7 @@ fun YouTubeViewModel.refreshAfterWatching() {
     watchedSinceLoad = false
     val tab = shown.tab
     if (tab !in WATCH_DEPENDENT_TABS || !shown.signedIn) return
+    if (tab == YtTab.LIBRARY) return refreshLibrary()
     val fetch: () -> MediaGroup? = when (tab) {
         YtTab.SUBSCRIPTIONS -> { { content.subscriptionsObserve.blockingFirst() } }
         YtTab.HISTORY -> { { content.historyObserve.blockingFirst() } }

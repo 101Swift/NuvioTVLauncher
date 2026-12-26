@@ -34,7 +34,9 @@ enum class YtYours(@StringRes val titleRes: Int, val playlistId: String? = null)
 
 /** The feed filters (Shorts, watched videos, hidden words) are for pages YouTube fills, not for lists of your own. */
 internal val YtUiState.isFiltered: Boolean
-    get() = yours == YtYours.BELL || yours == null && (subTitle != null || (tab != YtTab.HISTORY && tab != YtTab.SHORTS))
+    get() = yours == YtYours.BELL || yours == null && (subTitle != null || tab.isFiltered)
+
+internal val YtTab.isFiltered: Boolean get() = this != YtTab.HISTORY && this != YtTab.LIBRARY && this != YtTab.SHORTS
 
 /** Opens [page] over the one on screen. */
 internal fun YouTubeViewModel.openYours(page: YtYours) {
@@ -57,8 +59,11 @@ internal fun YouTubeViewModel.openYours(page: YtYours) {
     }
 }
 
-/** The You page's rows, asked for all at once. One that fails or has nothing in it is left out. */
-private fun YouTubeViewModel.youRows(): Feed {
+/**
+ * The rows of the You page and the TV's Library, asked for all at once. One that fails or has nothing in it is left
+ * out. [whole]: the rows go on loading sideways, instead of stopping after a dozen with See All.
+ */
+internal fun YouTubeViewModel.youRows(whole: Boolean = false): Feed.Rows {
     val sections = listOf<Pair<YtYours, () -> MediaGroup?>>(
         YtYours.HISTORY to { content.historyObserve.blockingFirst() },
         YtYours.PLAYLISTS to { content.playlistsObserve.blockingFirst() },
@@ -71,8 +76,13 @@ private fun YouTubeViewModel.youRows(): Feed {
     if (answers.all { it.isFailure }) answers.first().getOrThrow()
     return Feed.Rows(sections.zip(answers).mapNotNull { (section, answer) ->
         answer.onFailure { Log.w(TAG, "no ${section.first} on the You page", it) }
-        val items = answer.getOrNull()?.let(::toItems).orEmpty().take(YOU_ROW)
-        if (items.isEmpty()) null else YtRow(text(section.first.titleRes), items, all = section.first)
+        val group = answer.getOrNull()
+        val items = group?.let(::toItems).orEmpty()
+        when {
+            items.isEmpty() -> null
+            whole -> YtRow(text(section.first.titleRes), items, group, group?.nextPageKey != null, all = section.first)
+            else -> YtRow(text(section.first.titleRes), items.take(YOU_ROW), all = section.first)
+        }
     })
 }
 
