@@ -1015,4 +1015,6 @@
     <string name="iptv_settings_sports_only">Само в спортния център</string>
     <string name="iptv_settings_sports_only_value">Само в спортния център: %1$s</string>
     <string name="iptv_settings_sports_only_help">Скриване на тези канали от ТВ на живо. Спортният център пак може да ги намира и пуска.</string>
+    <string name="iptv_settings_use_https">Използване на HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Включете, ако адресът на доставчика ви започва с https://</string>
 </resources>

@@ -1019,4 +1019,6 @@
     <string name="iptv_settings_sports_only">Hub Sports uniquement</string>
     <string name="iptv_settings_sports_only_value">Hub Sports uniquement : %1$s</string>
     <string name="iptv_settings_sports_only_help">Masquer ces chaînes de la TV en direct. Le Hub Sports peut toujours les trouver et les lire.</string>
+    <string name="iptv_settings_use_https">Utiliser HTTPS</string>
+    <string name="iptv_settings_use_https_sub">À activer si l’adresse de votre fournisseur commence par https://</string>
 </resources>

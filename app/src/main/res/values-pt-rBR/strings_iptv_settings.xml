@@ -932,4 +932,6 @@
     <string name="iptv_settings_sports_only">Somente na Central de Esportes</string>
     <string name="iptv_settings_sports_only_value">Somente na Central de Esportes: %1$s</string>
     <string name="iptv_settings_sports_only_help">Ocultar estes canais da TV ao vivo. A Central de Esportes ainda pode encontrá-los e reproduzi-los.</string>
+    <string name="iptv_settings_use_https">Usar HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Ative se o endereço do seu provedor começar com https://</string>
 </resources>

@@ -1015,4 +1015,6 @@
     <string name="iptv_settings_sports_only">Csak a Sportközpontban</string>
     <string name="iptv_settings_sports_only_value">Csak a Sportközpontban: %1$s</string>
     <string name="iptv_settings_sports_only_help">A csatornák elrejtése az élő TV-ből. A Sportközpont továbbra is megtalálja és lejátssza őket.</string>
+    <string name="iptv_settings_use_https">HTTPS használata</string>
+    <string name="iptv_settings_use_https_sub">Kapcsold be, ha a szolgáltatód címe https:// kezdetű</string>
 </resources>

@@ -1016,4 +1016,6 @@
     <string name="iptv_settings_sports_only">Doar în centrul sportiv</string>
     <string name="iptv_settings_sports_only_value">Doar în centrul sportiv: %1$s</string>
     <string name="iptv_settings_sports_only_help">Ascunde aceste canale din TV în direct. Centrul sportiv le poate găsi și reda în continuare.</string>
+    <string name="iptv_settings_use_https">Folosește HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Activează dacă adresa furnizorului tău începe cu https://</string>
 </resources>

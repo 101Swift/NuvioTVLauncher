@@ -1015,4 +1015,6 @@
     <string name="iptv_settings_sports_only">Endast i sporthubben</string>
     <string name="iptv_settings_sports_only_value">Endast i sporthubben: %1$s</string>
     <string name="iptv_settings_sports_only_help">Dölj kanalerna i live-tv. Sporthubben kan fortfarande hitta och spela dem.</string>
+    <string name="iptv_settings_use_https">Använd HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Slå på om din leverantörs adress börjar med https://</string>
 </resources>

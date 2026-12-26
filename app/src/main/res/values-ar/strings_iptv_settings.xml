@@ -1022,4 +1022,6 @@
     <string name="iptv_settings_sports_only">مركز الرياضة فقط</string>
     <string name="iptv_settings_sports_only_value">مركز الرياضة فقط: %1$s</string>
     <string name="iptv_settings_sports_only_help">إخفاء هذه القنوات من البث المباشر. يظل بإمكان مركز الرياضة العثور عليها وتشغيلها.</string>
+    <string name="iptv_settings_use_https">استخدام HTTPS</string>
+    <string name="iptv_settings_use_https_sub">فعّله إذا كان عنوان مزوّدك يبدأ بـ https://</string>
 </resources>

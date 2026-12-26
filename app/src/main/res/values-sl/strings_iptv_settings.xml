@@ -1017,4 +1017,6 @@
     <string name="iptv_settings_sports_only">Samo v športnem središču</string>
     <string name="iptv_settings_sports_only_value">Samo v športnem središču: %1$s</string>
     <string name="iptv_settings_sports_only_help">Skrij te kanale v TV v živo. Športno središče jih še vedno najde in predvaja.</string>
+    <string name="iptv_settings_use_https">Uporabi HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Vklopite, če se naslov vašega ponudnika začne s https://</string>
 </resources>

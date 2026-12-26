@@ -1017,4 +1017,6 @@
     <string name="iptv_settings_sports_only">Chỉ trong Trung tâm thể thao</string>
     <string name="iptv_settings_sports_only_value">Chỉ trong Trung tâm thể thao: %1$s</string>
     <string name="iptv_settings_sports_only_help">Ẩn các kênh này khỏi TV trực tiếp. Trung tâm thể thao vẫn tìm và phát được.</string>
+    <string name="iptv_settings_use_https">Dùng HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Bật nếu địa chỉ của nhà cung cấp bắt đầu bằng https://</string>
 </resources>

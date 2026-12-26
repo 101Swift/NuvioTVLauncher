@@ -1018,4 +1018,6 @@
     <string name="iptv_settings_sports_only">Nur im Sport-Hub</string>
     <string name="iptv_settings_sports_only_value">Nur im Sport-Hub: %1$s</string>
     <string name="iptv_settings_sports_only_help">Diese Sender in Live TV ausblenden. Der Sport-Hub kann sie weiterhin finden und abspielen.</string>
+    <string name="iptv_settings_use_https">HTTPS verwenden</string>
+    <string name="iptv_settings_use_https_sub">Einschalten, wenn die Adresse deines Anbieters mit https:// beginnt</string>
 </resources>

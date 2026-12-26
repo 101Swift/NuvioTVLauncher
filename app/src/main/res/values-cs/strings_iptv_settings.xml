@@ -1020,4 +1020,6 @@
     <string name="iptv_settings_sports_only">Jen ve sportovním centru</string>
     <string name="iptv_settings_sports_only_value">Jen ve sportovním centru: %1$s</string>
     <string name="iptv_settings_sports_only_help">Skrýt tyto kanály z živé TV. Sportovní centrum je stále najde a přehraje.</string>
+    <string name="iptv_settings_use_https">Použít HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Zapněte, pokud adresa vašeho poskytovatele začíná na https://</string>
 </resources>

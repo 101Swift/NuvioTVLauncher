@@ -1015,4 +1015,6 @@
     <string name="iptv_settings_sports_only">শুধু স্পোর্টস হাবে</string>
     <string name="iptv_settings_sports_only_value">শুধু স্পোর্টস হাবে: %1$s</string>
     <string name="iptv_settings_sports_only_help">এই চ্যানেলগুলো লাইভ টিভি থেকে লুকান। স্পোর্টস হাব তবুও এগুলো খুঁজে চালাতে পারবে।</string>
+    <string name="iptv_settings_use_https">HTTPS ব্যবহার করুন</string>
+    <string name="iptv_settings_use_https_sub">আপনার প্রোভাইডারের ঠিকানা https:// দিয়ে শুরু হলে চালু করুন</string>
 </resources>

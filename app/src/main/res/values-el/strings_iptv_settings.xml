@@ -1015,4 +1015,6 @@
     <string name="iptv_settings_sports_only">Μόνο στο αθλητικό κέντρο</string>
     <string name="iptv_settings_sports_only_value">Μόνο στο αθλητικό κέντρο: %1$s</string>
     <string name="iptv_settings_sports_only_help">Απόκρυψη αυτών των καναλιών από τη ζωντανή τηλεόραση. Το αθλητικό κέντρο μπορεί ακόμη να τα βρει και να τα παίξει.</string>
+    <string name="iptv_settings_use_https">Χρήση HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Ενεργοποιήστε το αν η διεύθυνση του παρόχου σας αρχίζει με https://</string>
 </resources>

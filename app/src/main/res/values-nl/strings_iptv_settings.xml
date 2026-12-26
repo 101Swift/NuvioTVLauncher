@@ -1018,4 +1018,6 @@
     <string name="iptv_settings_sports_only">Alleen in Sporthub</string>
     <string name="iptv_settings_sports_only_value">Alleen in Sporthub: %1$s</string>
     <string name="iptv_settings_sports_only_help">Verberg deze zenders in Live TV. De Sporthub kan ze nog steeds vinden en afspelen.</string>
+    <string name="iptv_settings_use_https">HTTPS gebruiken</string>
+    <string name="iptv_settings_use_https_sub">Zet aan als het adres van je provider met https:// begint</string>
 </resources>

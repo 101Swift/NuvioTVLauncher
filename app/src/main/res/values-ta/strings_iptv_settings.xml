@@ -1015,4 +1015,6 @@
     <string name="iptv_settings_sports_only">விளையாட்டு மையத்தில் மட்டும்</string>
     <string name="iptv_settings_sports_only_value">விளையாட்டு மையத்தில் மட்டும்: %1$s</string>
     <string name="iptv_settings_sports_only_help">இந்தச் சேனல்களை நேரலை டிவியில் மறை. விளையாட்டு மையம் இன்னும் கண்டு இயக்கும்.</string>
+    <string name="iptv_settings_use_https">HTTPS பயன்படுத்து</string>
+    <string name="iptv_settings_use_https_sub">உங்கள் வழங்குநரின் முகவரி https:// என்று தொடங்கினால் இயக்கவும்</string>
 </resources>

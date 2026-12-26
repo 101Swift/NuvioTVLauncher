@@ -1017,4 +1017,6 @@
     <string name="iptv_settings_sports_only">仅限体育中心</string>
     <string name="iptv_settings_sports_only_value">仅限体育中心：%1$s</string>
     <string name="iptv_settings_sports_only_help">在电视直播中隐藏这些频道。体育中心仍可找到并播放它们。</string>
+    <string name="iptv_settings_use_https">使用 HTTPS</string>
+    <string name="iptv_settings_use_https_sub">如果服务商的地址以 https:// 开头，请开启</string>
 </resources>

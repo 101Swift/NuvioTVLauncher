@@ -1015,4 +1015,6 @@
     <string name="iptv_settings_sports_only">Vetëm te Qendra sportive</string>
     <string name="iptv_settings_sports_only_value">Vetëm te Qendra sportive: %1$s</string>
     <string name="iptv_settings_sports_only_help">Fshihi këto kanale nga TV direkt. Qendra sportive mund t’i gjejë dhe luajë sërish.</string>
+    <string name="iptv_settings_use_https">Përdor HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Aktivizoje nëse adresa e ofruesit tënd fillon me https://</string>
 </resources>

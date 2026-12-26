@@ -1020,4 +1020,6 @@
     <string name="iptv_settings_sports_only">Только в Спортхабе</string>
     <string name="iptv_settings_sports_only_value">Только в Спортхабе: %1$s</string>
     <string name="iptv_settings_sports_only_help">Скрыть эти каналы из прямого эфира. Спортхаб по-прежнему найдёт и включит их.</string>
+    <string name="iptv_settings_use_https">Использовать HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Включите, если адрес вашего провайдера начинается с https://</string>
 </resources>

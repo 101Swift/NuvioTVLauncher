@@ -1019,4 +1019,6 @@
     <string name="iptv_settings_sports_only">Solo en el centro deportivo</string>
     <string name="iptv_settings_sports_only_value">Solo en el centro deportivo: %1$s</string>
     <string name="iptv_settings_sports_only_help">Oculta estos canales de la TV en directo. El centro deportivo puede seguir encontrándolos y reproduciéndolos.</string>
+    <string name="iptv_settings_use_https">Usar HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Actívalo si la dirección de tu proveedor empieza por https://</string>
 </resources>

@@ -1019,4 +1019,6 @@
     <string name="iptv_settings_sports_only">רק במרכז הספורט</string>
     <string name="iptv_settings_sports_only_value">רק במרכז הספורט: %1$s</string>
     <string name="iptv_settings_sports_only_help">הסתרת הערוצים האלה מהטלוויזיה החיה. מרכז הספורט עדיין יכול למצוא ולנגן אותם.</string>
+    <string name="iptv_settings_use_https">שימוש ב-HTTPS</string>
+    <string name="iptv_settings_use_https_sub">הפעילו אם הכתובת של הספק שלכם מתחילה ב-https://</string>
 </resources>

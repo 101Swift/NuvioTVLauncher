@@ -1019,4 +1019,6 @@
     <string name="iptv_settings_sports_only">Solo nell\'hub sportivo</string>
     <string name="iptv_settings_sports_only_value">Solo nell\'hub sportivo: %1$s</string>
     <string name="iptv_settings_sports_only_help">Nascondi questi canali dalla TV in diretta. L\'hub sportivo può comunque trovarli e riprodurli.</string>
+    <string name="iptv_settings_use_https">Usa HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Attiva se l’indirizzo del tuo provider inizia con https://</string>
 </resources>

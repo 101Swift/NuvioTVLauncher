@@ -1017,4 +1017,6 @@
     <string name="iptv_settings_sports_only">Hanya di Pusat Olahraga</string>
     <string name="iptv_settings_sports_only_value">Hanya di Pusat Olahraga: %1$s</string>
     <string name="iptv_settings_sports_only_help">Sembunyikan channel ini dari TV Langsung. Pusat Olahraga tetap bisa menemukan dan memutarnya.</string>
+    <string name="iptv_settings_use_https">Gunakan HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Aktifkan jika alamat penyedia Anda diawali dengan https://</string>
 </resources>

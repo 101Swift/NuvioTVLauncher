@@ -1015,4 +1015,6 @@
     <string name="iptv_settings_sports_only">Kun i sportshubben</string>
     <string name="iptv_settings_sports_only_value">Kun i sportshubben: %1$s</string>
     <string name="iptv_settings_sports_only_help">Skjul disse kanaler i live-tv. Sportshubben kan stadig finde og afspille dem.</string>
+    <string name="iptv_settings_use_https">Brug HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Slå til, hvis din udbyders adresse starter med https://</string>
 </resources>

@@ -1015,4 +1015,6 @@
     <string name="iptv_settings_sports_only">केवल स्पोर्ट्स हब में</string>
     <string name="iptv_settings_sports_only_value">केवल स्पोर्ट्स हब में: %1$s</string>
     <string name="iptv_settings_sports_only_help">इन चैनलों को लाइव टीवी से छिपाएँ। स्पोर्ट्स हब अब भी इन्हें खोजकर चला सकता है।</string>
+    <string name="iptv_settings_use_https">HTTPS का उपयोग करें</string>
+    <string name="iptv_settings_use_https_sub">अगर आपके प्रोवाइडर का पता https:// से शुरू होता है तो चालू करें</string>
 </resources>

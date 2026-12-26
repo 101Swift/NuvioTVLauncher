@@ -1018,4 +1018,6 @@
     <string name="iptv_settings_sports_only">Yalnızca Spor Merkezi</string>
     <string name="iptv_settings_sports_only_value">Yalnızca Spor Merkezi: %1$s</string>
     <string name="iptv_settings_sports_only_help">Bu kanalları Canlı TV\'den gizle. Spor Merkezi yine de bulup oynatabilir.</string>
+    <string name="iptv_settings_use_https">HTTPS kullan</string>
+    <string name="iptv_settings_use_https_sub">Sağlayıcınızın adresi https:// ile başlıyorsa açın</string>
 </resources>

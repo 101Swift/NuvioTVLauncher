@@ -1017,4 +1017,6 @@
     <string name="iptv_settings_sports_only">Tik sporto centre</string>
     <string name="iptv_settings_sports_only_value">Tik sporto centre: %1$s</string>
     <string name="iptv_settings_sports_only_help">Slėpti šiuos kanalus tiesioginėje TV. Sporto centras vis tiek gali juos rasti ir paleisti.</string>
+    <string name="iptv_settings_use_https">Naudoti HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Įjunkite, jei jūsų tiekėjo adresas prasideda https://</string>
 </resources>
