@@ -28,8 +28,8 @@ class NuTubeLiveWindowTest {
 
     @Test
     fun onlyTheHistoryPageItselfIsHistory() {
-        assertTrue(YtUiState(tab = YtTab.HISTORY).isHistory)
-        assertFalse(YtUiState(tab = YtTab.HISTORY, subTitle = "A channel").isHistory)
+        assertTrue(YtUiState(subTitle = "History", yours = YtYours.HISTORY).isHistory)
+        assertFalse(YtUiState(tab = YtTab.LIBRARY).isHistory)
         assertFalse(YtUiState(tab = YtTab.HOME).isHistory)
     }
 
@@ -37,7 +37,7 @@ class NuTubeLiveWindowTest {
     fun aRefreshIsForThePageThatWasPulled() {
         val page = YtUiState(tab = YtTab.HOME)
         assertTrue(page.copy(loading = false).samePage(page))
-        assertFalse(YtUiState(tab = YtTab.HISTORY).samePage(page))
+        assertFalse(YtUiState(tab = YtTab.LIBRARY).samePage(page))
         assertFalse(page.copy(subTitle = "A channel").samePage(page))
     }
 }

@@ -89,7 +89,7 @@ class NuTubePhoneFeedTest {
             listOf("channels 5", "# Most relevant", "rel0", "# Shorts", "short s0", "short s1", "gap", "# Latest", "n0"),
             feed(YtUiState(tab = YtTab.SUBSCRIPTIONS, subs = subs, grid = row("n", 1).items)).names()
         )
-        assertEquals(listOf("small h0"), feed(YtUiState(tab = YtTab.HISTORY, grid = row("h", 1).items)).names())
+        assertEquals(listOf("small h0"), feed(YtUiState(subTitle = "History", yours = YtYours.HISTORY, grid = row("h", 1).items)).names())
         assertEquals(listOf("short s0", "short s1", "short s2"), feed(YtUiState(tab = YtTab.SHORTS, grid = shorts.items)).names())
     }
 
@@ -106,6 +106,7 @@ class NuTubePhoneFeedTest {
         val rows = listOf(row("History", 3).copy(all = YtYours.HISTORY), row("Liked", 2).copy(all = YtYours.LIKED))
         val feed = feed(YtUiState(subTitle = "You", yours = YtYours.YOU, rows = rows))
         assertEquals(listOf("# History", "cards 3", "# Liked", "cards 2"), feed.names())
+        assertEquals("the Library tab is the same page", feed.names(), feed(YtUiState(tab = YtTab.LIBRARY, rows = rows)).names())
         assertEquals(listOf(YtYours.HISTORY, YtYours.LIKED), feed.entries.filterIsInstance<PhoneEntry.Heading>().map { it.all })
     }
 

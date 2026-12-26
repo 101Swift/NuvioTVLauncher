@@ -248,7 +248,7 @@ class MobileNuTubeTest {
         look("channel", 1)
     }
 
-    @Test fun history() { show(YtUiState(tab = YtTab.HISTORY, grid = videos("Watched", 12))); look("history", 1) }
+    @Test fun history() { show(YtUiState(subTitle = "History", yours = com.nuvio.tv.youtube.YtYours.HISTORY, grid = videos("Watched", 12))); look("history", 1) }
 
     @Test fun `the Shorts page has two across`() { show(YtUiState(tab = YtTab.SHORTS, grid = shorts())); look("shorts", 0) }
 

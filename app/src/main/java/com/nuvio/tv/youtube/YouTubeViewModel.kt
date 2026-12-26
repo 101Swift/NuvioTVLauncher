@@ -67,12 +67,11 @@ enum class YtTab(
 ) {
     // No Trending: YouTube retired that page, and its requests are now refused.
     // No Channels: Subscriptions lists your channels (YouTubeSettings.hiddenTabs moves people over).
+    // No History or Playlists: Library has them (YouTubeSettings.tabNamed).
     HOME("Home", R.string.nutube_tab_home),
     SUBSCRIPTIONS("Subscriptions", R.string.nutube_tab_subscriptions, needsSignIn = true, grid = true),
-    /** TV: your history, playlists and saved videos on one page (NuTubeLibrary.kt); a phone has the You page. */
+    /** Your history, playlists and saved videos on one page (NuTubeLibrary.kt); on an upright phone it is the You page. */
     LIBRARY("Library", R.string.library_title, needsSignIn = true),
-    HISTORY("History", R.string.nutube_tab_history, needsSignIn = true, grid = true),
-    PLAYLISTS("Playlists", R.string.nutube_tab_playlists, needsSignIn = true, grid = true),
     LIVE("Live", R.string.nutube_tab_live),
     MUSIC("Music", R.string.nutube_tab_music),
     GAMING("Gaming", R.string.nutube_tab_gaming),

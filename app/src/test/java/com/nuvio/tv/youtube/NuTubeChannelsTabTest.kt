@@ -31,10 +31,9 @@ class NuTubeChannelsTabTest {
     }
 
     @Test
-    @Config(qualifiers = "television")
     fun `a new tab joins a saved order where it belongs`() {
         saved().edit().putString("tab_order", "MUSIC,SUBSCRIPTIONS,HOME").commit()
-        assertEquals(listOf(YtTab.MUSIC, YtTab.SUBSCRIPTIONS, YtTab.LIBRARY, YtTab.HISTORY, YtTab.PLAYLISTS), YouTubeSettings.tabOrder(context).filter { it != YtTab.LIVE && it != YtTab.GAMING && it != YtTab.NEWS && it != YtTab.SPORTS && it != YtTab.SHORTS && it != YtTab.HOME })
+        assertEquals(listOf(YtTab.MUSIC, YtTab.SUBSCRIPTIONS, YtTab.LIBRARY), YouTubeSettings.tabOrder(context).filter { it != YtTab.LIVE && it != YtTab.GAMING && it != YtTab.NEWS && it != YtTab.SPORTS && it != YtTab.SHORTS && it != YtTab.HOME })
     }
 
     @Test
@@ -49,6 +48,13 @@ class NuTubeChannelsTabTest {
         assertFalse(YtTab.SUBSCRIPTIONS in showing())
         YouTubeSettings.setTabVisible(context, YtTab.SUBSCRIPTIONS, true)
         assertTrue(YtTab.SUBSCRIPTIONS in showing())
+    }
+
+    @Test
+    fun `Library takes the place of History and Playlists`() {
+        saved().edit().putString("tab_order", "HOME,HISTORY,PLAYLISTS,SUBSCRIPTIONS").putString("last_tab", "PLAYLISTS").commit()
+        assertEquals(listOf(YtTab.HOME, YtTab.LIBRARY, YtTab.SUBSCRIPTIONS), showing().filter { it == YtTab.HOME || it == YtTab.LIBRARY || it == YtTab.SUBSCRIPTIONS })
+        assertEquals(YtTab.LIBRARY, YouTubeSettings.lastTab(context))
     }
 
     @Test

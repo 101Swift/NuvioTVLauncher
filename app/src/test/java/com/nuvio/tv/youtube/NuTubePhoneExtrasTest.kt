@@ -61,8 +61,8 @@ class NuTubePhoneExtrasTest {
     @Test
     fun `your own lists are not filtered`() {
         assertTrue(YtUiState().isFiltered)
-        assertFalse(YtUiState(tab = YtTab.HISTORY).isFiltered)
-        assertTrue(YtUiState(tab = YtTab.HISTORY, subTitle = "A channel").isFiltered)
+        assertFalse(YtUiState(tab = YtTab.LIBRARY).isFiltered)
+        assertTrue(YtUiState(tab = YtTab.LIBRARY, subTitle = "A channel").isFiltered)
         assertFalse(YtUiState(subTitle = "History", yours = YtYours.HISTORY).isFiltered)
         assertTrue(YtUiState(subTitle = "New", yours = YtYours.BELL).isFiltered)
         assertTrue(YtUiState(subTitle = "History", yours = YtYours.HISTORY).isHistory)

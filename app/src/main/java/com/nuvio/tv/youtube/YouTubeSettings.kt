@@ -178,14 +178,20 @@ object YouTubeSettings {
     fun tabOrder(context: Context): List<YtTab> {
         val saved = prefs(context).getString(KEY_TAB_ORDER, null)
             ?.split(',')
-            ?.mapNotNull { name -> YtTab.entries.firstOrNull { it.name == name } }
+            ?.mapNotNull(::tabNamed)
             .orEmpty()
             .distinct()
-        val all = YtTab.entries.filter { it !in saved }.fold(saved) { order, tab ->
+        return YtTab.entries.filter { it !in saved }.fold(saved) { order, tab ->
             val after = YtTab.entries.getOrNull(tab.ordinal - 1)?.let(order::indexOf) ?: -1
             order.take(after + 1) + tab + order.drop(after + 1)
         }
-        return if (com.nuvio.tv.mobile.MobileMode.isPhoneDevice(context)) all - YtTab.LIBRARY else all
+    }
+
+    /** The tab saved as [name]. One that has gone since gives the tab that has its page now. */
+    private fun tabNamed(name: String): YtTab? = when (name) {
+        CHANNELS_TAB -> YtTab.SUBSCRIPTIONS
+        "HISTORY", "PLAYLISTS" -> YtTab.LIBRARY // theme-check: ok: names in the settings file
+        else -> YtTab.entries.firstOrNull { it.name == name }
     }
 
     fun setTabOrder(context: Context, order: List<YtTab>) =
@@ -201,8 +207,8 @@ object YouTubeSettings {
     fun lastTab(context: Context): YtTab {
         val visible = visibleTabs(context)
         if (!rememberLastTab(context)) return visible.first()
-        val saved = prefs(context).getString(KEY_LAST_TAB, null).let { if (it == CHANNELS_TAB) YtTab.SUBSCRIPTIONS.name else it }
-        return visible.firstOrNull { it.name == saved } ?: visible.first()
+        val saved = prefs(context).getString(KEY_LAST_TAB, null)?.let(::tabNamed)
+        return saved?.takeIf { it in visible } ?: visible.first()
     }
 
     /** Open on the tab you were last on; off means the first tab each time. */

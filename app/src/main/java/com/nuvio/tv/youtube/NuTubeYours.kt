@@ -32,11 +32,14 @@ enum class YtYours(@StringRes val titleRes: Int, val playlistId: String? = null)
     BELL(R.string.nutube_new_videos)
 }
 
+/** The You page, or the Library tab, which an upright phone draws the same. */
+internal val YtUiState.isYou: Boolean get() = yours == YtYours.YOU || (tab == YtTab.LIBRARY && subTitle == null)
+
 /** The feed filters (Shorts, watched videos, hidden words) are for pages YouTube fills, not for lists of your own. */
 internal val YtUiState.isFiltered: Boolean
     get() = yours == YtYours.BELL || yours == null && (subTitle != null || tab.isFiltered)
 
-internal val YtTab.isFiltered: Boolean get() = this != YtTab.HISTORY && this != YtTab.LIBRARY && this != YtTab.SHORTS
+internal val YtTab.isFiltered: Boolean get() = this != YtTab.LIBRARY && this != YtTab.SHORTS
 
 /** Opens [page] over the one on screen. */
 internal fun YouTubeViewModel.openYours(page: YtYours) {

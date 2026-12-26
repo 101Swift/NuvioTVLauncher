@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** The page is your own watch history, where a video's menu takes it out instead of "Not interested". */
-internal val YtUiState.isHistory: Boolean get() = yours == YtYours.HISTORY || (tab == YtTab.HISTORY && subTitle == null)
+internal val YtUiState.isHistory: Boolean get() = yours == YtYours.HISTORY
 
 /** [item] is a card of the History row on the You page or the TV's Library; the same video in another row isn't. */
 internal fun YtUiState.isInHistoryRow(item: YtItem): Boolean = rows.any { row -> row.all == YtYours.HISTORY && row.items.any { it.source === item.source } }
@@ -38,7 +38,6 @@ internal fun YouTubeViewModel.menuRemoveFromHistory() {
             return@launch
         }
         YouTubeProgress.hideFromContinueWatching(context, item.videoId)
-        tabCache.remove(YtTab.HISTORY)
         tabCache.remove(YtTab.LIBRARY)
         val inRow = _state.value.isInHistoryRow(item)
         if (_state.value.isHistory || inRow) refocusAfterRemoving({ it.uniqueKey() == key }, key)

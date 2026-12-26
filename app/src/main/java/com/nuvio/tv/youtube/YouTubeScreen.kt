@@ -425,7 +425,7 @@ fun YouTubeScreen(
                 // Your YouTube profile picture shows who is signed in; the quick settings open round it.
                 val profilePicture = account.accounts.firstOrNull { it.selected }?.avatar?.takeIf { it.isNotBlank() }
                 // Upright it opens the You page, whose line has the gear for the settings.
-                val opensYou = upright && account.signedIn && state.yours != YtYours.YOU
+                val opensYou = upright && account.signedIn && !state.isYou
                 LaunchedEffect(account.accountName) { viewModel.likes.use(account.accountName) }
                 var settingsOpen by remember { mutableStateOf(false) }
                 var profileBounds by remember { mutableStateOf(Rect.Zero) }
@@ -434,7 +434,7 @@ fun YouTubeScreen(
                     Icons.Default.Settings,
                     stringResource(if (opensYou) R.string.nutube_you else R.string.nutube_settings_title),
                     downFocusRequester = searchDownFocus,
-                    pictureUrl = profilePicture.takeIf { state.yours != YtYours.YOU },
+                    pictureUrl = profilePicture.takeIf { !(upright && state.isYou) },
                     modifier = Modifier.onGloballyPositioned { profileBounds = Rect(it.positionOnScreen(), it.size.toSize()).deflate(ringRoom) }
                 ) {
                     collapseSearch()
@@ -515,7 +515,7 @@ fun YouTubeScreen(
             onFeedRowFocused = { row -> scrolledDown = row > 0 },
             // Fork: a channel's header is the first thing in its list, so it scrolls with the rows.
             phoneTopTick = phoneTopTick,
-            header = if (upright && state.yours == YtYours.YOU) {
+            header = if (upright && state.isYou && account.signedIn) {
                 { MobileNuTubeYou(account.accounts.firstOrNull { it.selected }?.avatar, account.accountName, onDownloads) }
             } else if (upright) state.channel?.let { { MobileNuTubeChannel(it, viewModel) } } ?: pinnedLine.takeIf { pinnedShown } else state.channel?.let { channel ->
                 {

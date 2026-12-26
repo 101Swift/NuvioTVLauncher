@@ -41,7 +41,7 @@ private const val SEARCH_CHANNELS = 2
  * [shortsTitle] and the others are headings the page has no words for.
  */
 internal fun phoneFeed(page: YtUiState, shortsTitle: String, relevantTitle: String, latestTitle: String, moreTitle: String): PhoneFeed = when {
-    page.yours == YtYours.YOU -> youPage(page)
+    page.isYou -> youPage(page)
     page.rows.isEmpty() -> phoneGrid(page, shortsTitle, relevantTitle, latestTitle)
     page.search != null || (page.tab == YtTab.HOME && page.subTitle == null) -> oneList(page, shortsTitle)
     else -> sections(page, moreTitle)
@@ -124,7 +124,7 @@ private fun sections(page: YtUiState, moreTitle: String): PhoneFeed {
 
 /** A page that is one long list: Subscriptions (with its channels, Most Relevant and Shorts over it), History, a playlist. */
 private fun phoneGrid(page: YtUiState, shortsTitle: String, relevantTitle: String, latestTitle: String): PhoneFeed {
-    val small = page.isPlaylist || page.yours != null || page.channel?.tab != null || (page.subTitle == null && (page.tab == YtTab.HISTORY || page.tab == YtTab.PLAYLISTS))
+    val small = page.isPlaylist || page.yours != null || page.channel?.tab != null
     return PhoneFeed(buildList {
         page.subs?.let { subs ->
             val channels = (subs.topChannels + subs.channels).distinctBy { it.uniqueKey() }

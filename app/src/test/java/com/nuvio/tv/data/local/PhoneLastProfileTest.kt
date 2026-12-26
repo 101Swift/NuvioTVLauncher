@@ -6,8 +6,6 @@ import android.content.res.Configuration
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.test.core.app.ApplicationProvider
-import com.nuvio.tv.youtube.YouTubeSettings
-import com.nuvio.tv.youtube.YtTab
 import com.squareup.moshi.Moshi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -47,9 +45,5 @@ class PhoneLastProfileTest {
         assertEquals(Configuration.UI_MODE_TYPE_TELEVISION, context.resources.configuration.uiMode and Configuration.UI_MODE_TYPE_MASK)
         store.setRememberLastProfileEnabled(true)
         assertEquals(true, context.profileDataStore.data.first()[synced])
-        assertTrue(YtTab.LIBRARY in YouTubeSettings.tabOrder(context))
     }
-
-    @Test @Config(qualifiers = "w411dp-h891dp")
-    fun `the nuTube Library tab is the TV's`() = assertFalse(YtTab.LIBRARY in YouTubeSettings.tabOrder(context))
 }
