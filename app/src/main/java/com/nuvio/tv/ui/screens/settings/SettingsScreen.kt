@@ -113,6 +113,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.roundToInt
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.OndemandVideo
 
 internal data class SettingsSectionSpec(
@@ -160,6 +161,7 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.WATCH_PARTY -> SettingsSectionSpec(category, stringResource(R.string.party_title), Icons.Rounded.Groups)
     SettingsCategory.APPEARANCE -> SettingsSectionSpec(category, stringResource(R.string.appearance_title), Icons.Default.Palette)
     SettingsCategory.LAYOUT -> SettingsSectionSpec(category, stringResource(R.string.settings_layout), Icons.Default.GridView)
+    SettingsCategory.NOTIFICATIONS -> SettingsSectionSpec(category, stringResource(R.string.notifications_title), Icons.Default.Notifications)
     SettingsCategory.CONTENT_DISCOVERY -> SettingsSectionSpec(category, stringResource(R.string.settings_content_discovery), Icons.Default.Explore)
     SettingsCategory.DISCOVER -> SettingsSectionSpec(category, stringResource(R.string.nav_discover), Icons.Default.Explore)
     SettingsCategory.PLAYBACK -> SettingsSectionSpec(category, stringResource(R.string.settings_playback), Icons.Rounded.PlayArrow)
@@ -224,12 +226,14 @@ fun SettingsScreen(
     val isEssentialMode = loadedExperienceMode == ExperienceMode.ESSENTIAL
 
     val mobileSettingsView = com.nuvio.tv.mobile.rememberIsMobileView()
-    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView) {
+    val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView, phoneDevice) {
         visibleSettingsCategories(
             isEssentialMode = isEssentialMode,
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
             // On a TV it is in the gear panel, which the phone view does not have.
-            isWatchPartyAvailable = isWatchPartyAvailable && mobileSettingsView
+            isWatchPartyAvailable = isWatchPartyAvailable && mobileSettingsView,
+            isPhone = phoneDevice
         ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS } // A phone has no launcher role or remote buttons
     }
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
@@ -264,6 +268,7 @@ fun SettingsScreen(
             SettingsCategory.SHARING to FocusRequester(),
             SettingsCategory.WATCH_PARTY to FocusRequester(),
             SettingsCategory.LAYOUT to FocusRequester(),
+            SettingsCategory.NOTIFICATIONS to FocusRequester(),
             SettingsCategory.CONTENT_DISCOVERY to FocusRequester(),
             SettingsCategory.DISCOVER to FocusRequester(),
             SettingsCategory.INTEGRATION to FocusRequester(),

@@ -346,6 +346,12 @@ internal fun settingsSearchCatalogue(
         if (!phone) look(R.string.side_menu_logo, R.string.side_menu_logo_desc)
         look(R.string.iptv_side_menu_shrink_the_menu_to_fit, R.string.iptv_side_menu_when_there_are_more_pages_than_fit_on)
     }
+    group(SettingsCategory.NOTIFICATIONS) {
+        row(R.string.alerts_allow, R.string.alerts_allow_sub)
+        com.nuvio.tv.alerts.AlertKind.entries.forEach { row(it.title, it.detail) }
+        row(R.string.alerts_channels, R.string.alerts_channels_sub)
+        row(R.string.alerts_quiet, R.string.alerts_quiet_sub)
+    }
     group(SettingsCategory.CALENDAR) {
         row("New Episode Cards", "A card in Continue Watching when a new episode of a show whose bell you rang is out. OK finds its sources.")
         row("Your Shows in the Upcoming Row", "The next episodes of your shows in the coming week, in Home's Upcoming row")

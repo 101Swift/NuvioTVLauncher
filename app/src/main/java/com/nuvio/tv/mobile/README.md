@@ -177,4 +177,5 @@ One app, three layouts. Only `MobileMode.kt` decides which, so no screen works i
 | `launcher/PipWindowHost.kt`, `cameras/CameraView.kt`, `youtube/ShortsPlayer.kt` | Phone: picture-in-picture, cameras and Shorts by touch |
 | `ui/components/AppMoveMode.kt` | Phone: a picked-up tile goes where you tap (`placeAt`) |
 | `ui/screens/discover/*` | Phone: Discover upright and by touch |
+| `NuvioApplication.kt`, `ui/screens/settings/SettingsScreen.kt` | Notifications: `PhoneAlerts.start`, and their page in Settings (`alerts/`) |
 | Any hint about remote keys | Hidden, or said for touch (`keyHintsShown`, `touchHint`) |
