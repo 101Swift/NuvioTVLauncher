@@ -2,7 +2,7 @@ package com.nuvio.tv.youtube
 
 import com.nuvio.tv.livetv.ondemand.CatalogDownloadSource
 import com.nuvio.tv.livetv.ondemand.VideoStreamPart
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -27,7 +27,7 @@ class NuTubeDownloadLinksTest {
     @Before fun reset() = NuTubeStreamRefresh.resetForTest()
     @After fun cleanUp() = NuTubeStreamRefresh.resetForTest()
 
-    @Test fun `refused links are replaced in the same quality and their client is skipped`() = runBlocking {
+    @Test fun `refused links are replaced in the same quality and their client is skipped`() = runTest {
         val source = Source(listOf(720, 360).map { YtDownloadChoice(it, 110, links(it, "TV")) })
         NuTubeStreamRefresh.register(source)
         val fresh = NuTubeDownloadLinks.renew(links(360, "VISIONOS"), now)
@@ -37,16 +37,27 @@ class NuTubeDownloadLinksTest {
         assertTrue(NuTubeStreamRefresh.isRefused("VISIONOS"))
     }
 
-    @Test fun `links that ran out are not the client's fault`() = runBlocking {
+    @Test fun `links that ran out are not the client's fault`() = runTest {
         NuTubeStreamRefresh.register(Source(listOf(YtDownloadChoice(360, 110, links(360, "VISIONOS")))))
         assertEquals(360, NuTubeDownloadLinks.renew(links(360, "VISIONOS", expire = now / 1_000 - 1), now)?.height)
         assertFalse(NuTubeStreamRefresh.isRefused("VISIONOS"))
     }
 
-    @Test fun `nothing to go on with when nuTube is closed or the quality is gone`() = runBlocking {
+    @Test fun `nothing to go on with when nuTube is closed or the quality is gone`() = runTest {
         assertNull(NuTubeDownloadLinks.renew(links(360, "TV"), now))
         NuTubeStreamRefresh.register(Source(listOf(YtDownloadChoice(720, 110, links(720, "TV")))))
         assertNull(NuTubeDownloadLinks.renew(links(360, "IOS"), now))
+    }
+
+    @Test fun `asked once more when YouTube does not answer`() = runTest {
+        var asked = 0
+        NuTubeStreamRefresh.register(object : NuTubeStreamRefresh.Source {
+            override fun forget(videoId: String) = Unit
+            override suspend fun refresh(videoId: String): YtPlayable? = null
+            override suspend fun downloadChoices(videoId: String): List<YtDownloadChoice> =
+                if (++asked == 1) error("timed out") else listOf(YtDownloadChoice(360, 110, links(360, "TV")))
+        })
+        assertEquals("TV", NuTubeDownloadLinks.renew(links(360, "VISIONOS"), now)?.client)
     }
 
     @Test fun `only the same file is carried on`() {
