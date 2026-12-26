@@ -38,25 +38,37 @@ internal fun tabStep(pulled: Float, speed: Float, index: Int, count: Int): Int {
 
 /**
  * Where the page is, in pixels off its place. The finger moves it at once and only [settle] slides it, so a late
- * finger movement can't stop a slide half way and leave the page there. A finger down again takes over from a slide.
+ * finger movement can't stop a slide half way and leave the page there. A finger down again takes over from a slide;
+ * the tab that slide was going to still comes, so quick swipes each count.
  */
 internal class TabPull(private val scope: CoroutineScope) {
     var shift by mutableFloatStateOf(0f)
         private set
     private var sliding: Job? = null
 
-    fun take() { sliding?.cancel() }
+    /** Brings the next tab, once: when the old page is out, or when a finger comes before that. */
+    private var turn: (() -> Unit)? = null
+
+    fun take() {
+        sliding?.cancel()
+        turn?.invoke()
+        shift = 0f // Counted from where the finger is: what was left of the slide would eat into a quick swipe
+    }
 
     fun pull(by: Float) { shift += by }
 
     /** Slides back, or with [out] off that way, [pick], and the new page in from the other side. */
     fun settle(out: Float, pick: () -> Unit) {
         sliding?.cancel()
+        turn = if (out == 0f) null else ({
+            turn = null
+            pick()
+            shift = -out * 0.35f
+        })
         sliding = scope.launch {
             if (out != 0f) {
                 slide(out, 140)
-                pick()
-                shift = -out * 0.35f
+                turn?.invoke()
             }
             slide(0f, 200)
         }
