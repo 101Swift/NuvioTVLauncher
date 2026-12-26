@@ -54,9 +54,9 @@ internal fun GuidePhonePreviewRoom(onBounds: (Rect?) -> Unit) {
     )
 }
 
-/** A tap shows the buttons, as on every other video on a phone; they go by themselves. */
+/** A tap shows the buttons, as on every other video on a phone; they go by themselves. A drag moves the picture ([GuidePhoneDrag]). */
 @Composable
-internal fun BoxScope.GuidePhonePreviewButtons(state: LivePlaybackState, playback: LiveTvPlaybackController, onFull: () -> Unit, onStop: () -> Unit) {
+internal fun BoxScope.GuidePhonePreviewButtons(state: LivePlaybackState, playback: LiveTvPlaybackController, drag: GuidePhoneDrag, onFull: () -> Unit, onStop: () -> Unit) {
     var shown by remember { mutableStateOf(false) }
     val paused = state.userPaused
     LaunchedEffect(shown, paused) { if (shown) { delay(SHOWN_MS); shown = false } }
@@ -64,6 +64,7 @@ internal fun BoxScope.GuidePhonePreviewButtons(state: LivePlaybackState, playbac
     rememberLivePictureInPicture(!paused, onSmall = onFull) // Leaving Nuvio: the picture alone goes in Android's small window
     Box(
         Modifier.matchParentSize().pointerInput(Unit) { detectTapGestures { shown = !shown } }
+            .guidePhoneDrag(drag, canShrink = state.catchupTitle == null, onStart = { shown = false }, onFull = onFull)
             .semantics { contentDescription = controls; onClick { shown = !shown; true } }
     )
     if (!shown) return

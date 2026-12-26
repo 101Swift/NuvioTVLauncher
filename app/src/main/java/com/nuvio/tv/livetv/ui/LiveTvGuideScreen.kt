@@ -2149,7 +2149,9 @@ private fun LiveTvGuideScreenBody(
         // right after the guide itself, so menus and panels (Assign EPG, channel menu…) cover
         // it instead of the video showing through them.
         val density = androidx.compose.ui.platform.LocalDensity.current
-        val pb = previewBounds
+        val phoneDrag = rememberGuidePhoneDrag() // Upright phone: pulled up for full screen, down for the small window
+        val still = previewBounds
+        val pb = phoneDrag.place(still)
         val rb = rootBounds
         val videoModifier = when {
             fullscreen -> Modifier.fillMaxSize()
@@ -2182,7 +2184,7 @@ private fun LiveTvGuideScreenBody(
         // Rounded corners for the preview. The video surface can't be clipped to a rounded
         // shape on most TVs, so its four corners are painted over in exactly what's behind
         // them (the background), which looks the same.
-        if (!fullscreen && pb != null && rb != null && pb.width > 1f) {
+        if (!fullscreen && pb != null && rb != null && pb.width > 1f && !phoneDrag.moving) {
             val backdropResolved = resolveBackdrop(settings.guideBackdrop)
             val above = com.nuvio.tv.mobile.LocalStatusBarRoom.current().toFloat()
             val gc = guideInfoGlass(settings.guideInfoBackground)
@@ -2229,7 +2231,7 @@ private fun LiveTvGuideScreenBody(
             }
         }
         // The preview's own messages, drawn over the video.
-        if (!fullscreen && pb != null && rb != null && pb.width > 1f) {
+        if (!fullscreen && still != null && rb != null && still.width > 1f) {
             val showLoading = rememberDelayedTrue(playback.isBuffering && playback.error == null, 1_200)
             val recStarting by viewModel.playback.recordingStarting.collectAsStateWithLifecycle()
             val text = when {
@@ -2242,12 +2244,12 @@ private fun LiveTvGuideScreenBody(
             with(density) {
                 Box(
                     modifier = Modifier
-                        .offset { androidx.compose.ui.unit.IntOffset((pb.left - rb.left).toInt(), (pb.top - rb.top).toInt()) }
-                        .size(pb.width.toDp(), pb.height.toDp()),
+                        .offset { androidx.compose.ui.unit.IntOffset((still.left - rb.left).toInt(), (still.top - rb.top).toInt()) }
+                        .size(still.width.toDp(), still.height.toDp()),
                     contentAlignment = Alignment.Center
                 ) {
-                    if (phonePreview) GuidePhonePreviewButtons(playback, viewModel.playback, onFull = ::goFullscreen, onStop = ::stopPlaying)
-                    text?.let { PreviewHint(it) }
+                    if (phonePreview) GuidePhonePreviewButtons(playback, viewModel.playback, phoneDrag, onFull = ::goFullscreen, onStop = ::stopPlaying)
+                    text?.takeIf { !phoneDrag.moving }?.let { PreviewHint(it) }
                     playback.error?.let { PlayerStatusMessage(noticeContext.getString(R.string.iptv_gx_reconnecting), it, compact = true) }
                     playback.catchupTitle?.let {
                         LiveText(
