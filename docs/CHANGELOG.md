@@ -6,6 +6,20 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.2.
 
+- Music and nuTube in the background: they no longer stop after about 30 seconds where YouTube refuses a stream's links. New links are fetched another way and it plays on.
+- Home with Full Hero Carousel on: a trailer shows its picture again, instead of only its sound.
+- Live TV: TV Guide on the player's bar opens the guide on a TV, instead of going back to the channel.
+- Glass theme: the channel details beside Live TV's channel list are readable, and the guide's frame shows its bottom edge.
+- nuTube on a phone: a video's menu opens only when you hold it on purpose, not when you stop the list with your thumb.
+- Live TV on a phone: leave Nuvio while a channel plays full screen and it plays on in a small window over your other apps, as movies do.
+- Movies, shows, On Demand and recordings on a phone: a small window inside Nuvio, as nuTube has. Use the Picture-in-Picture button or drag the video down, and it plays on while you look around.
+- Movies and shows on a phone: turn the phone upright and the video sits at the top with its title, description and buttons under it. Turn it sideways for full screen.
+- Live TV on a phone: the channel you pick plays at the top of the channel list. Turn the phone sideways, or tap the full screen button, to fill the screen; turn it back and you're on the list again with the channel still playing.
+- Phones and tablets: Remember Last Profile (Settings › Advanced) is now the phone's own choice. Setting it there doesn't change your TV, and the TV doesn't change it.
+- nuTube on a TV: a new Library tab with your history, playlists, Watch Later, liked videos and downloads.
+- nuTube on a TV: while a video plays, Down from the row of other videos opens a full page of related videos. The video plays on behind it.
+- Phones and tablets: picture settings made for a TV (tunneled playback, frame rate and resolution matching, True Black Bars, menu blur) are no longer used there when they arrive with your TV's setup.
+- Phones and tablets: Live TV and VPN settings no longer offer to add things "from your phone" by QR code; paste the link right there instead.
 - Setup Sync: its messages say your setup is encrypted, instead of "locked".
 - nuTube: hold a video on the History tab to remove it from your watch history.
 - nuTube on a phone: a cleaner player. Play is in the middle, the seek bar runs along the bottom, and everything used less is behind the gear. A thin line shows how far the video is while the buttons are away.

@@ -556,6 +556,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/livetv/ui
 
 - `GuideBackdropColors.kt`: GuideBackdropColors
+- `GuidePhonePreview.kt`: GuidePhonePreviewRoom(), GuidePhonePreviewButtons()
 - `GuideRowFocus.kt`: GuideRowFocus, guideRowFocus(), rememberGuideRowFocus()
 - `HomeCardSize.kt`: HomeCardSizeEntryPoint, rememberHomeWideCardSize(), homeWideCardSize()
 - `LiveTvBackupFlyout.kt`: LiveTvBackupFlyout(), BackupFlyoutContent(), FlyoutSection(), FlyoutRow()
@@ -597,12 +598,13 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileDetailHero.kt`: MobileAction, MobileDetailHero(), mobileActions()
 - `MobileDetailPicture.kt`: MOBILE_DETAIL_NAME_ROOM, mobileDetailPictureHeight(), MobileDetailPicture(), MobileDetailShade()
 - `MobileDiscover.kt`: discoverEdge(), discoverEdgeTall(), discoverWidth(), mobilePageScroll(), MobileDiscoverBackdrop(), MobileTwoLines()
+- `MobileFilmUpright.kt`: MobileFilmControls(), MobileFilmPage(), SmallPictureRoom(), needsWholeScreen()
 - `MobileFolderSeeAll.kt`: MobileFolderSeeAll()
 - `MobileFullscreen.kt`: MobileOrientationHold, MobileFullscreenLandscape(), MobileFullscreenFollowRotation(), mobileSwipeVertical(), MobileRotationCover(), MobileLeavingCover()
 - `MobileGuidePanel.kt`: playingInGuide()
 - `MobileHeroSwipe.kt`: rememberTouchHome(), mobileHeroSwipe(), heroScrolledPx()
 - `MobileHeroTurn.kt`: MobileHeroTurn, mobileHeroDrag()
-- `MobileHold.kt`: mobileHold()
+- `MobileHold.kt`: mobileHold(), HoldMoved, stopsAMovingList(), HOLD_MS
 - `MobileHomeHero.kt`: MobileHeroRatings, MobileHomeHero()
 - `MobileHomeRows.kt`: LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
 - `MobileLinkSignIn.kt`: MobileLinkSignIn()
@@ -640,7 +642,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +10
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
+- `PhoneFilmWindow.kt`: PhoneFilmWindow, PhoneFilmPicture()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
+- `PhonePicture.kt`: isPhoneStore(), withoutTvPicture(), rememberLivePictureInPicture(), goneWhile()
+- `PhoneTurn.kt`: heldSideways(), autoRotates(), PhoneHeldEffect(), PhoneSideRelease(), PhoneLiveTurn, rememberPhoneLiveTurn()
 - `SameMenuRow.kt`: SameMenuRow()
 - `SignInPage.kt`: SignInPage
 
@@ -1094,8 +1099,9 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeCommentsSheet.kt`: SheetLine, sheetLines(), NuTubeCommentsSheet(), NuTubeCommentsCard()
 - `NuTubeFullScreenDrag.kt`: NuTubeShrink, nuTubeBackdrop(), nuTubeFullScreenDrag()
 - `NuTubeHandoff.kt`: NuTubeHandoff, nuTubePageUnder(), NuTubePageCopy()
-- `NuTubeHistoryMenu.kt`: isHistory, menuRemoveFromHistory()
+- `NuTubeHistoryMenu.kt`: isHistory, isInHistoryRow(), menuRemoveFromHistory()
 - `NuTubeHomeFeed.kt`: NuTubeHomeVideo, NuTubeHomeFeed
+- `NuTubeLibrary.kt`: LIBRARY_LISTS, NuTubeLibraryLine(), refreshLibrary(), libraryRefreshed()
 - `NuTubeLinks.kt`: NuTubeLinks, openLink()
 - `NuTubeLiveWindow.kt`: NuTubeLiveWindow, NuTubeLivePicture()
 - `NuTubeOldNames.kt`: NuTubeOldNames
@@ -1106,6 +1112,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePullRefresh.kt`: pullRefresh(), samePage()
 - `NuTubeQueue.kt`: NuTubeQueue, rememberNuTubeQueue(), withQueue(), rememberWithQueue(), NuTubeQueueTitle(), KeepQueueFocus(), ShowNewQueue(), NuTubeQueueRows(), NuTubeQueueMenu(), nuTubeHoldOk()
 - `NuTubeQuickActions.kt`: QuickLikes, quickLike(), quickSave(), NuTubeFeedComments()
+- `NuTubeRelatedPage.kt`: NuTubeRelatedPage(), relatedPageRows(), withMore(), onDownKey()
 - `NuTubeRepeat.kt`: NuTubeRepeat
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll(), nuTubeRowEndFade()
 - `NuTubeSearch.java`
@@ -1126,7 +1133,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeUprightPage.kt`: NuTubeUprightActions, NuTubeUprightPage()
 - `NuTubeWatchSettingRows.kt`: NuTubeSponsorChoiceRows(), NuTubeStillWatchingSettingRow(), NuTubeHiddenRowsSettingRow()
 - `NuTubeWindowPicture.kt`: PictureStep, FIRST_LEAD_MS, MOST_LEAD_MS, nextLead(), pictureStep(), NuTubeWindowPicture()
-- `NuTubeYours.kt`: YtYours, isFiltered, openYours(), checkBell(), bellHasNew()
+- `NuTubeYours.kt`: YtYours, isFiltered, openYours(), youRows(), checkBell(), bellHasNew()
 - `RefusedLinksPolicy.kt`: RefusedLinksPolicy
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
 - `YouTubeAfterWatching.kt`: tabCacheMaxAge(), noteWatched(), refreshAfterWatching()
@@ -1306,6 +1313,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverMixStoreTest.kt`: DiscoverMixStoreTest
 - `DiscoverStoreGenreRowsTest.kt`: DiscoverStoreGenreRowsTest
 - `DiscoverStoreSyncTest.kt`: DiscoverStoreSyncTest
+- `PhoneLastProfileTest.kt`: PhoneLastProfileTest
 - `SecondSubtitleStyleTest.kt`: SecondSubtitleStyleTest
 
 ## app/src/test/java/com/nuvio/tv/data/mediaserver
@@ -1403,6 +1411,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileBottomBarTest.kt`: MobileBottomBarTest
 - `MobileDetailHeroTest.kt`: MobileDetailHeroTest
 - `MobileGuidePanelTest.kt`: MobileGuidePanelTest
+- `MobileHoldTest.kt`: MobileHoldTest
 - `MobileHomeHeroTest.kt`: MobileHomeHeroTest
 - `MobileNoHighlightTest.kt`: MobileNoHighlightTest
 - `MobileNuTubeTest.kt`: MobileNuTubeTest
@@ -1415,7 +1424,9 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
 - `PhonePagesLeaveRoomTest.kt`: PhonePagesLeaveRoomTest
+- `PhonePictureTest.kt`: PhonePictureTest
 - `PhoneRowsFitTest.kt`: PhoneRowsFitTest
+- `PhoneTurnTest.kt`: PhoneTurnTest
 - `PipDragTest.kt`: PipDragTest
 - `RowDragTest.kt`: RowDragTest
 - `TabletSizesTest.kt`: TabletSizesTest
@@ -1584,6 +1595,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeSubscribedChannelTest.kt`: NuTubeSubscribedChannelTest
 - `NuTubeTimesTest.kt`: NuTubeTimesTest
 - `NuTubeTouchTest.kt`: NuTubeTouchTest
+- `NuTubeTvPagesTest.kt`: NuTubeTvPagesTest
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
 - `YouTubeContentRegionTest.kt`: YouTubeContentRegionTest
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest

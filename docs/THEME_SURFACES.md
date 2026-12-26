@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 79 in 56 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 80 in 57 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -37,6 +37,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvGuidePhoneList.kt`
   - `LiveTvGuideScreen.kt` ×7
   - `LiveTvLoadingHost.kt` ×2
+  - `LiveTvOverlayDetails.kt`
   - `LiveTvOverlayMode.kt` ×5
   - `LiveTvPlayerScreen.kt` ×3
 - `mobile/`
@@ -678,7 +679,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 176 in 82 files.
+Other values of the theme (`NuvioTheme.skin`). 177 in 82 files.
 
 - `./`
   - `MainActivity.kt`
@@ -686,7 +687,7 @@ Other values of the theme (`NuvioTheme.skin`). 176 in 82 files.
   - `MainSidebarModern.kt`
   - `ModernSidebarBlurPanel.kt` ×2
 - `livetv/mui/`
-  - `MuiGlass.kt` ×2
+  - `MuiGlass.kt` ×3
   - `MuiKit.kt`
   - `MuiNuvioMenus.kt`
 - `livetv/ui/`
@@ -795,4 +796,5 @@ Windows that keep one look in every theme.
 | `ui/screens/detail/SharedTrailerOverlay.kt` | A full-screen video. |
 | `ui/screens/profile/ProfileSelectionPin.kt` | A full page in the profile's own colours. |
 | `ui/screens/settings/SettingsLockGate.kt` | The PIN page, full screen. |
+| `youtube/NuTubeRelatedPage.kt` | A full page over the playing video, in the page's own colour. |
 | `youtube/ShortsPlayer.kt` | A full-screen video. |
