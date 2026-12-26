@@ -57,6 +57,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.LocalOpenSidebar
+import com.nuvio.tv.core.player.LocalBackgroundTrailerController
 import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.mobile.mobileHeroSwipe
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
@@ -324,6 +325,11 @@ internal fun HeroLandingHost(
         peek.drawerShown = if (active) ({ drawerShown }) else ({ 0f })
     }
     val onScreen by remember { derivedStateOf { !peek.pastHero() } }
+    // The rows' hero plays its trailer behind the page (BackgroundTrailerLayer): this page must not be painted over it.
+    val trailers = LocalBackgroundTrailerController.current
+    val trailerBehind by remember(trailers, touch) {
+        derivedStateOf { !touch && peek.pastHero() && trailers?.isRenderingFor(HOME_HERO_TRAILER_OWNER) == true }
+    }
 
     Box(
         modifier = modifier
@@ -334,7 +340,7 @@ internal fun HeroLandingHost(
                 slideIndex = Math.floorMod(slideIndex + if (forward) 1 else -1, slides.size)
                 pagedByHand = true
             }
-            .then(if (active) Modifier.pageBackground(SolidColor(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)) else Modifier)
+            .then(if (active && !trailerBehind) Modifier.pageBackground(SolidColor(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)) else Modifier)
             .onPreviewKeyEvent { event ->
                 // Keys before the hero has loaded are the person using the rows: don't take Home over later.
                 if (event.type == KeyEventType.KeyDown && !active) landing = false
