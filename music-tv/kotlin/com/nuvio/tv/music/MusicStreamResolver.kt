@@ -13,6 +13,7 @@ import androidx.media3.common.MimeTypes
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItemFormatInfo
 import com.liskovsoft.sharedutils.prefs.GlobalPreferences
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData
+import com.nuvio.tv.youtube.NuTubeStreamRefresh
 import com.nuvio.tv.youtube.PlaybackFormats
 import com.nuvio.tv.youtube.YouTubeAccountScopes
 import com.nuvio.tv.youtube.YouTubeMpdServer
@@ -27,7 +28,9 @@ data class ResolvedMusicStream(
     /** The addon that served this stream, when it came from one; null for YouTube. */
     val sourceName: String? = null,
     val lookedUpAt: Long = SystemClock.elapsedRealtime(),
-    val refreshable: Boolean = false
+    val refreshable: Boolean = false,
+    /** The engine's client that asked for a YouTube track's links. */
+    val client: String? = null
 ) {
     /** YouTube's stream links stop working after a few hours. */
     val isFresh: Boolean get() = SystemClock.elapsedRealtime() - lookedUpAt < 20 * 60 * 1000L
@@ -101,7 +104,7 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         val hls = url.contains(".m3u8", ignoreCase = true)
         // Its own address for the media cache, which keys generated MPDs by it (see resolveYouTube).
         val address = if (url.startsWith("http://127.0.0.1:")) "$url?refresh=${SystemClock.elapsedRealtime()}" else url
-        cache[videoId] = ResolvedMusicStream(videoId, address, headers, if (hls) "application/x-mpegURL" else "application/dash+xml", refreshable = true)
+        cache[videoId] = ResolvedMusicStream(videoId, address, headers, if (hls) "application/x-mpegURL" else "application/dash+xml", refreshable = true, client = NuTubeStreamRefresh.clientFor(videoId))
     }
 
     /** Blocking; call from an IO dispatcher. */
@@ -111,8 +114,13 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         return resolveYouTube(videoId, refresh = false)
     }
 
-    internal fun refreshPlayback(stream: ResolvedMusicStream): ResolvedMusicStream? {
+    /**
+     * New links for a track whose own stopped working mid-way. [refused] (HTTP 403): in some countries YouTube lets a
+     * client's links play for less than a minute, so that client is skipped from now on, here and in nuTube's player.
+     */
+    internal fun refreshPlayback(stream: ResolvedMusicStream, refused: Boolean): ResolvedMusicStream? {
         if (!stream.refreshable || !library.job.isActive) return null
+        if (refused) NuTubeStreamRefresh.refuse(stream.client)
         cache.remove(stream.videoId, stream)
         return resolveYouTube(stream.videoId, refresh = true).takeIf { it.refreshable }
     }
@@ -164,7 +172,7 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         // The temporary media cache keys generated MPDs by URI, even when their signed
         // segment URLs have changed. The in-memory server reads only the path.
         val address = if (refresh && localDashUrl != null) "$url?refresh=${SystemClock.elapsedRealtime()}" else url
-        val resolved = ResolvedMusicStream(videoId, address, headers, mimeType, refreshable = !info.isLive)
+        val resolved = ResolvedMusicStream(videoId, address, headers, mimeType, refreshable = !info.isLive, client = info.clientInfo?.clientName)
         if (cache.size >= 64) cache.clear()
         cache[videoId] = resolved
         return resolved
@@ -245,6 +253,7 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
     private fun playable(info: MediaItemFormatInfo): Boolean {
         if (info.isUnplayable) return false
         if (!info.isLive && info.clientInfo?.clientName in BROKEN_CLIENTS) return false
+        if (!info.isLive && NuTubeStreamRefresh.isRefused(info.clientInfo?.clientName)) return false
         if (info.isLive) {
             return info.containsHlsUrl() || !info.dashManifestUrl.isNullOrBlank() || info.containsUrlFormats()
         }

@@ -112,7 +112,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     private var trackSelector: DefaultTrackSelector? = null
     private var audioSessionId: Int = C.AUDIO_SESSION_ID_UNSET
     private var resolutionJob: Job? = null
-    private var recovery = HttpStreamRecovery("Music")
+    private var recovery = HttpStreamRecovery("Music", tries = REFRESH_TRIES)
     private var onlineTrack: ResolvedMusicStream? = null
     private var prefetchJob: Job? = null
     private var videoJob: Job? = null
@@ -685,7 +685,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     private fun playCurrent() {
         recovery.cancel()
         onlineTrack = null
-        recovery = HttpStreamRecovery("Music")
+        recovery = HttpStreamRecovery("Music", tries = REFRESH_TRIES)
         val song = _state.value.queue.getOrNull(_state.value.index) ?: return
         val p = player ?: return
         val paused = startPaused
@@ -989,7 +989,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             ) {
                 if (recovery.attempt(
                     scope, error, p.currentPosition, eligible = true,
-                    refresh = { library.musicStreamResolver.refreshPlayback(stream) },
+                    refresh = { library.musicStreamResolver.refreshPlayback(stream, refused = error.mediaHttpStatus() == 403) },
                     current = { player === p && onlineTrack === stream && _state.value.song?.videoId == song.videoId },
                     resume = { fresh, position ->
                         currentHeaders = fresh.headers
@@ -1209,3 +1209,6 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         }
     }
 }
+
+/** New links for one song: each lookup skips the clients YouTube refused before, so another try asks for another kind. */
+private const val REFRESH_TRIES = 3

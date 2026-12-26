@@ -59,12 +59,12 @@ object NuTubeStreamRefresh {
         sources.forEach { it.forget(videoId) }
     }
 
-    /**
-     * Marks the client that served [videoId] as refused, without looking anything up. Music's
-     * background player does its own lookup, and skips refused clients like nuTube does.
-     */
-    fun refuseClientOf(videoId: String) {
-        lastClient[videoId]?.let { refusedClients += it }
+    /** Marks the client that served [videoId] as refused, without looking anything up. */
+    fun refuseClientOf(videoId: String) = refuse(clientFor(videoId))
+
+    /** Marks [clientName] as refused. Music's background player looks its tracks up itself, and skips refused clients like nuTube does. */
+    fun refuse(clientName: String?) {
+        if (!clientName.isNullOrBlank()) refusedClients += clientName
     }
 
     /**
