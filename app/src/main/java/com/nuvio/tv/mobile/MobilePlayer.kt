@@ -59,7 +59,7 @@ fun rememberMobilePictureInPicture(activity: Activity?, playing: Boolean): Boole
             }
         }
     }
-    var inPip by remember { mutableStateOf(false) }
+    var inPip by remember { mutableStateOf(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && activity?.isInPictureInPictureMode == true) }
     DisposableEffect(activity) {
         val host = activity as? ComponentActivity
         val listener = Consumer<PictureInPictureModeChangedInfo> { inPip = it.isInPictureInPictureMode }

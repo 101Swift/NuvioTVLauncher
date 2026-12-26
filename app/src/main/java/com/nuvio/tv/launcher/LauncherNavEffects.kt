@@ -46,18 +46,21 @@ fun LauncherNavEffects(navController: NavHostController) {
         kotlinx.coroutines.flow.combine(
             navController.currentBackStackEntryFlow,
             com.nuvio.tv.livetv.ui.LiveTvFullscreen.active,
-            com.nuvio.tv.livetv.ui.LiveTvPip.active
-        ) { entry, liveFullscreen, liveWindow ->
+            com.nuvio.tv.livetv.ui.LiveTvPip.active,
+            androidx.compose.runtime.snapshotFlow { com.nuvio.tv.mobile.PhoneFilmWindow.session != null }
+        ) { entry, liveFullscreen, liveWindow, filmWindow ->
             val route = entry.destination.route
             NuTubeBackground.currentRoute = route
             val player = route?.startsWith("player") == true || liveFullscreen
             NowPlaying.onPage(
-                watching = player || liveWindow || route in LIVE_VIDEO_ROUTES,
+                watching = player || liveWindow || filmWindow || route in LIVE_VIDEO_ROUTES,
                 choosing = route == Screen.Detail.route || route == Screen.Stream.route
             )
             player
         }.collect { NowPlaying.onOwnPlayer(it) }
     }
+
+    com.nuvio.tv.mobile.PhoneFilmWindow.NavEffect(navController)
 
     // Whether Nuvio is on screen: closing the app never starts nuTube's audio.
     val lifecycle = LocalLifecycleOwner.current.lifecycle

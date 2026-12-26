@@ -233,6 +233,11 @@ internal fun PlayerControlsOverlay(
         return
     }
 
+    if (com.nuvio.tv.youtube.LocalNuTubeUpright.current) { // Fork: a film on an upright phone (MobileFilmUpright.kt)
+        com.nuvio.tv.mobile.MobileFilmControls(uiState, viewModel, playPauseFocusRequester, progressBarFocusRequester, onResetHideTimer)
+        return
+    }
+
     // nuTube on the TV: Down from the buttons goes to the row of other videos under them (NuTubePlayerRow.kt).
     val moreVideos = com.nuvio.tv.youtube.LocalNuTubePlayerRow.current.takeIf { showYouTubeButton && !rememberIsPhoneDevice() }
     val moreVideosFocus = remember { FocusRequester() }

@@ -290,9 +290,9 @@ private fun LiveTvGuideScreenBody(
     val channelFilters by viewModel.guideFilters.collectAsStateWithLifecycle()
     val filterCoverage by viewModel.guideFilterCoverage.collectAsStateWithLifecycle()
     val rawSettings by viewModel.settings.collectAsStateWithLifecycle()
-    // On a phone the guide shows logos only, a small header and no preview, so the shows get the width
+    // On a phone the guide shows logos only and a small header, so the shows get the width. What plays is over the list.
     val settings = if (com.nuvio.tv.mobile.MobileMode.scaffoldShown)
-        rawSettings.copy(showChannelNumbers = false, showChannelNames = false, showChannelLogos = true, showPreview = false, smallHeader = true)
+        rawSettings.copy(showChannelNumbers = false, showChannelNames = false, showChannelLogos = true, smallHeader = true)
     else if (com.nuvio.tv.mobile.MobileMode.phoneDevice) rawSettings.copy(smallHeader = true) else rawSettings
     val user by viewModel.userState.collectAsStateWithLifecycle()
     // Channels being recorded, and the show being recorded (for the REC dot). Uses the show's own
@@ -868,7 +868,12 @@ private fun LiveTvGuideScreenBody(
         delay(80)
         runCatching { gridFocus.requestFocus() }
     }
-    com.nuvio.tv.mobile.MobileFullscreenLandscape(fullscreen) // Full screen plays in landscape on a phone
+    // Phone: a channel turns with it, full screen sideways and over the list upright (PhoneTurn.kt, GuidePhonePreview.kt)
+    val phonePreview = com.nuvio.tv.mobile.MobileMode.scaffoldShown && settings.showPreview && playback.channelKey != null && !fullscreen
+    val phoneTurn = com.nuvio.tv.mobile.rememberPhoneLiveTurn(
+        settings.showPreview && playback.channelKey != null && viewModel.catchup.collectAsStateWithLifecycle().value?.recordingId == null &&
+            !com.nuvio.tv.livetv.sports.SportsLaunch.isWatchingFromSports, fullscreen
+    ) { full -> fullscreenComing = false; fullscreenShown = full; if (!full) exitFullscreenTick++ }
     LaunchedEffect(fullscreen) { LiveTvFullscreen.active.value = fullscreen }
     androidx.compose.runtime.DisposableEffect(Unit) {
         onDispose {
@@ -1425,9 +1430,10 @@ private fun LiveTvGuideScreenBody(
                 )
         ) {
             // ---------------------------------------------------------------- header
+            if (phonePreview) GuidePhonePreviewRoom { previewBounds = it }
             if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) GuidePhoneTop(phoneView, ui.groups, ui.selectedGroupId, onNow = ::resetToNow, onGroup = pickGroup,
                 onGroupMenu = { g -> if (!g.special || g.id == ChannelGroup.RECENT) groupMenu = g }, onRecordings = onOpenRecordings, onGear = { guideGearOpen = true })
-            else GuideHeader(
+            if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) GuideHeader(
                 channel = headerChannel,
                 channelName = headerChannel?.let(::guideChannelName).orEmpty(),
                 englishEvent = headerChannel?.key in presentation.eventLabels ||
@@ -2240,6 +2246,7 @@ private fun LiveTvGuideScreenBody(
                         .size(pb.width.toDp(), pb.height.toDp()),
                     contentAlignment = Alignment.Center
                 ) {
+                    if (phonePreview) GuidePhonePreviewButtons(playback, viewModel.playback, onFull = ::goFullscreen, onStop = ::stopPlaying)
                     text?.let { PreviewHint(it) }
                     playback.error?.let { PlayerStatusMessage(noticeContext.getString(R.string.iptv_gx_reconnecting), it, compact = true) }
                     playback.catchupTitle?.let {
@@ -3054,7 +3061,7 @@ private fun LiveTvGuideScreenBody(
                 }
             }
             LiveTvPlayerScreen(
-                onBack = { leaveFullscreen(stop = false) },
+                onBack = { if (!phoneTurn.waitsToLeave()) leaveFullscreen(stop = false) },
                 onStop = { leaveFullscreen(stop = true) },
                 onFindInNuvio = { com.nuvio.tv.livetv.record.RecordingLaunch.clearReturn(); com.nuvio.tv.livetv.sports.SportsLaunch.clearReturn(); fullscreenComing = false; fullscreenShown = false; exitFullscreenTick++; onFindInNuvio() },
                 onOpenNuvioTitle = { t -> com.nuvio.tv.livetv.record.RecordingLaunch.clearReturn(); com.nuvio.tv.livetv.sports.SportsLaunch.clearReturn(); fullscreenComing = false; fullscreenShown = false; exitFullscreenTick++; onOpenNuvioTitle(t) },
