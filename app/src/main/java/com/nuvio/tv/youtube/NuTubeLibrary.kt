@@ -55,7 +55,7 @@ internal fun YouTubeViewModel.refreshLibrary() {
     viewModelScope.launch {
         val fresh = withContext(Dispatchers.IO) {
             runCatching {
-                runCatching { service.refreshCacheIfNeeded() }
+                runCatching { service.warmUpCacheIfNeeded() }
                 youRows(whole = true).rows
             }.onFailure { Log.w(TAG, "couldn't refresh the Library after watching", it) }.getOrNull()
         } ?: return@launch

@@ -21,7 +21,7 @@ internal fun YouTubeViewModel.pullRefresh() {
     refreshing.value = true
     viewModelScope.launch {
         try {
-            withContext(Dispatchers.IO) { runCatching { service.refreshCacheIfNeeded() } }
+            withContext(Dispatchers.IO) { runCatching { service.warmUpCacheIfNeeded() } }
             // Gone to another page meanwhile: that one is not to be replaced.
             if (!_state.value.samePage(page) || backStack.size != depth) return@launch
             if (page.subTitle == null) {

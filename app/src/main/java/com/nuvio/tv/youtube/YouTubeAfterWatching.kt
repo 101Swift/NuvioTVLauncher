@@ -44,7 +44,7 @@ fun YouTubeViewModel.refreshAfterWatching() {
         val group = withContext(Dispatchers.IO) {
             runCatching {
                 // The engine keeps its answers for a while; without this the same page comes back.
-                runCatching { service.refreshCacheIfNeeded() }
+                runCatching { service.warmUpCacheIfNeeded() }
                 content.subscriptionsObserve.blockingFirst()
             }.onFailure { Log.w(TAG, "couldn't refresh ${tab.title} after watching", it) }.getOrNull()
         } ?: return@launch

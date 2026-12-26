@@ -332,7 +332,7 @@ fun YouTubeViewModel.closeShorts() { _short.value = null }
 /** New links for the Short on screen, after YouTube refused the old ones. Slow: off the main thread. */
 internal fun YouTubeViewModel.refreshShort(video: YtPlayable): YtPlayable {
     resolved.remove(video.videoId)
-    runCatching { service.invalidatePlaybackCache() }
+    runCatching { service.invalidateFormatCache() }
     return resolveBlocking(video.videoId, video.title, video.poster).copy(isShorts = true).also { resolved[video.videoId] = it }
 }
 private fun YouTubeViewModel.nextShortInQueue(currentVideoId: String): YtItem? =

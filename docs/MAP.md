@@ -1618,6 +1618,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeTouchTest.kt`: NuTubeTouchTest
 - `NuTubeTvPagesTest.kt`: NuTubeTvPagesTest
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
+- `VisitorOwnerTest.kt`: VisitorOwnerTest
 - `YouTubeContentRegionTest.kt`: YouTubeContentRegionTest
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
@@ -1669,6 +1670,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/googlecommon/common/helpers
 
+- `ConnectionErrors.java`
 - `RetrofitOkHttpHelper.kt`: RetrofitOkHttpHelper
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/googlecommon/common/locale
@@ -1773,6 +1775,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/service/internal
 
+- `FormatInfoWrapper.kt`: FormatInfoWrapper
 - `YouTubeAccountManager.java`: YouTubeAccountManager
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/videoinfo/V2
