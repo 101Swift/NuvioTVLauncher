@@ -19,6 +19,7 @@ Everything since 1.3.0-beta.2.
 - nuTube: a new Library tab with your history, playlists, Watch Later, liked videos and downloads. It replaces the History and Playlists tabs.
 - nuTube on a TV: while a video plays, Down from the row of other videos opens a full page of related videos. The video plays on behind it.
 - Live TV: adding or editing a playlist or Xtream login has a Use HTTPS switch, for a provider whose address starts with https://.
+- Phones and tablets: a tap counts when your finger slides a little or is slow to lift. This was most noticeable when picking a source.
 - Phones and tablets: picture settings made for a TV (tunneled playback, frame rate and resolution matching, True Black Bars, menu blur) are no longer used there when they arrive with your TV's setup.
 - Phones and tablets: Live TV and VPN settings no longer offer to add things "from your phone" by QR code; paste the link right there instead.
 - Setup Sync: its messages say your setup is encrypted, instead of "locked".
