@@ -29,19 +29,25 @@ jobs:
         with:
           gradle-version: "8.14"
 
+      # Without the two secrets there is nothing to sign with: say so and stop quietly, rather than
+      # failing (and sending a "build failed" email) on every push.
       - name: Signing key
+        id: key
         env:
           LIVETV_KEYSTORE_BASE64: ${{ secrets.LIVETV_KEYSTORE_BASE64 }}
           LIVETV_KEY_PASSWORD: ${{ secrets.LIVETV_KEY_PASSWORD }}
         run: |
           if [ -z "$LIVETV_KEYSTORE_BASE64" ] || [ -z "$LIVETV_KEY_PASSWORD" ]; then
-            echo "Add the LIVETV_KEYSTORE_BASE64 and LIVETV_KEY_PASSWORD secrets first." >&2
-            exit 1
+            echo "::notice::No APK was built: add the LIVETV_KEYSTORE_BASE64 and LIVETV_KEY_PASSWORD secrets, then run this again."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           printf '%s' "$LIVETV_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/key.p12"
           echo "HOME_KEYSTORE=$RUNNER_TEMP/key.p12" >> "$GITHUB_ENV"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Build
+        if: steps.key.outputs.ready == 'true'
         env:
           HOME_KEY_PASSWORD: ${{ secrets.LIVETV_KEY_PASSWORD }}
         run: |
@@ -51,12 +57,14 @@ jobs:
           gradle --no-daemon --console=plain :app:assembleRelease
 
       - name: Name the APK
+        if: steps.key.outputs.ready == 'true'
         run: |
           mkdir -p out
           cp app/build/outputs/apk/release/app-release.apk out/home-launcher.apk
           ls -la out
 
       - uses: actions/upload-artifact@v4
+        if: steps.key.outputs.ready == 'true'
         with:
           name: home-launcher
           path: out/home-launcher.apk
