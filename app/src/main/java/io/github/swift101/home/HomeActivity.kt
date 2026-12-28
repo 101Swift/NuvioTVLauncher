@@ -60,6 +60,8 @@ class HomeActivity : Activity() {
     private lateinit var rowTop: LinearLayout
     private lateinit var rowBottom: LinearLayout
     private lateinit var statusText: TextView
+    private lateinit var settingsButton: View
+    private lateinit var fireTvHomeButton: View
     private lateinit var allAppsView: LinearLayout
     private lateinit var allGrid: GridView
     private val adapter = AppAdapter()
@@ -220,11 +222,10 @@ class HomeActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
             clipChildren = false
         }
-        bottom.addView(
-            button(getString(R.string.settings)) { openSettings() },
-            LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = dp(12) },
-        )
-        bottom.addView(button(getString(R.string.fire_tv_home)) { openFireTvHome() })
+        settingsButton = button(getString(R.string.settings)) { openSettings() }.apply { id = View.generateViewId() }
+        fireTvHomeButton = button(getString(R.string.fire_tv_home)) { openFireTvHome() }.apply { id = View.generateViewId() }
+        bottom.addView(settingsButton, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = dp(12) })
+        bottom.addView(fireTvHomeButton)
         bottom.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
         statusText = label("", 12f, Theme.MUTED)
         bottom.addView(statusText)
@@ -435,6 +436,17 @@ class HomeActivity : Activity() {
             val row = if (index < 3) rowTop else rowBottom
             row.addView(tile, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f).apply { if (index % 3 != 2) rightMargin = dp(14) })
         }
+
+        // Say where the remote goes from the main tile. Left to itself, Android picks the nearest box by
+        // geometry: Down landed on "Fire TV home" and Right on the lower row.
+        main.id = View.generateViewId()
+        tiles.forEach { it.id = View.generateViewId() }
+        main.nextFocusRightId = tiles[0].id
+        main.nextFocusDownId = settingsButton.id
+        tiles[0].nextFocusLeftId = main.id
+        tiles[3].nextFocusLeftId = main.id
+        settingsButton.nextFocusUpId = main.id
+        fireTvHomeButton.nextFocusUpId = main.id
 
         if (allAppsView.visibility != View.VISIBLE) {
             val again = tiles.firstOrNull { view ->

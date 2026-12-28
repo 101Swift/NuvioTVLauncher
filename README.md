@@ -85,5 +85,11 @@ The GitHub workflow in `.github/workflows/build.yml` does the same with the repo
 
 ## Tested on
 
-Compiled and inspected, not yet run on a device. The redirect method follows open source launchers
-verified on the 4K Plus with Fire OS 8.1.8.5. Fire OS 8.1.8.6 is untested.
+Fire TV Stick 4K (model AFTKM), Fire OS 8.1.8.6, on 28 December 2026: install, the service
+switching itself on, Home button redirect, Fire TV Settings left uncovered, the Fire TV home pause,
+All apps and tile options.
+
+On this version the home screen is `com.amazon.tv.launcher/.ui.HomeActivity_vNext` and Settings is
+`com.amazon.tv.launcher/.ui.MainSettingsActivity`.
+
+Not yet tested: behaviour after a restart, and opening the main app on startup.
