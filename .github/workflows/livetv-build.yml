@@ -125,11 +125,13 @@ jobs:
             echo "The LIVETV_KEY_PASSWORD secret is missing: add it under Settings -> Secrets and variables -> Actions." >&2
             exit 1
           fi
-          if [ -n "$LIVETV_KEYSTORE_BASE64" ]; then
-            printf '%s' "$LIVETV_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/key.jks"
-          else
-            cp keystore/livetv-fork.jks "$RUNNER_TEMP/key.jks"
+          # This fork signs only with its own private key: the committed keystore's password is public
+          # (it is written in NuvioPlusIPTV's release workflow), so it is never used here.
+          if [ -z "$LIVETV_KEYSTORE_BASE64" ]; then
+            echo "The LIVETV_KEYSTORE_BASE64 secret is missing: add your own keystore (alias \"livetv\") under Settings -> Secrets and variables -> Actions." >&2
+            exit 1
           fi
+          printf '%s' "$LIVETV_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/key.jks"
           {
             echo "NUVIO_RELEASE_STORE_FILE=$RUNNER_TEMP/key.jks"
             echo "NUVIO_RELEASE_KEY_ALIAS=livetv"
@@ -158,7 +160,8 @@ jobs:
         env:
           # Test builds from a fork without every Nuvio One key (Trakt, Supabase, Drive...): list the missing ones
           # instead of refusing, as release.yml does. Real releases still refuse.
-          ALLOW_MISSING_RELEASE_KEYS: ${{ inputs.test_build == true && 'true' || 'false' }}
+          # This fork has none of Nuvio One's service keys, so a missing one never stops the build.
+          ALLOW_MISSING_RELEASE_KEYS: 'true'
           # The livetv-cloud service's key (the sports files): build.gradle.kts, ForkService.kt.
           LIVETV_APP_KEY: ${{ secrets.LIVETV_APP_KEY }}
         run: |
@@ -169,7 +172,8 @@ jobs:
             ./gradlew --console=plain "$@" --stacktrace --no-daemon --build-cache \
               -Dorg.gradle.jvmargs="-Xmx11g -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
               -Pkotlin.compiler.execution.strategy=in-process \
-              -PlivetvTestBuild=${{ inputs.test_build == true }} -PlivetvTestMinutes="$minutes"
+              -PlivetvTestBuild=${{ inputs.test_build == true }} -PlivetvTestMinutes="$minutes" \
+              -PlivetvUpdateRepo="$GITHUB_REPOSITORY"
           }
           minutes=$(( ($(date +%s) - 1767225600) / 60 ))
           build --max-workers=2 :app:transformFullReleaseClassesWithAsm :app:mergeFullReleaseJavaResource :app:lintVitalFullRelease
