@@ -1,0 +1,64 @@
+name: Build Home Launcher
+
+# Builds the APK and signs it with your own private key.
+# Needs two repository secrets (Settings -> Secrets and variables -> Actions):
+#   LIVETV_KEYSTORE_BASE64  the keystore file as base64 text (key alias "livetv")
+#   LIVETV_KEY_PASSWORD     its password
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [home-launcher]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.14"
+
+      - name: Signing key
+        env:
+          LIVETV_KEYSTORE_BASE64: ${{ secrets.LIVETV_KEYSTORE_BASE64 }}
+          LIVETV_KEY_PASSWORD: ${{ secrets.LIVETV_KEY_PASSWORD }}
+        run: |
+          if [ -z "$LIVETV_KEYSTORE_BASE64" ] || [ -z "$LIVETV_KEY_PASSWORD" ]; then
+            echo "Add the LIVETV_KEYSTORE_BASE64 and LIVETV_KEY_PASSWORD secrets first." >&2
+            exit 1
+          fi
+          printf '%s' "$LIVETV_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/key.p12"
+          echo "HOME_KEYSTORE=$RUNNER_TEMP/key.p12" >> "$GITHUB_ENV"
+
+      - name: Build
+        env:
+          HOME_KEY_PASSWORD: ${{ secrets.LIVETV_KEY_PASSWORD }}
+        run: |
+          # Every build here is newer than the last, and newer than any build made by hand (those stay below 1000),
+          # so it always installs over the previous one.
+          export HOME_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))
+          gradle --no-daemon --console=plain :app:assembleRelease
+
+      - name: Name the APK
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release.apk out/home-launcher.apk
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: home-launcher
+          path: out/home-launcher.apk
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Home Launcher</string>
+    <string name="service_label">Home Launcher: Home button</string>
+    <string name="service_description">Opens Home Launcher whenever the Fire TV home screen comes to the front. It only sees which app is in front. It cannot read the screen or your remote.</string>
+
+    <string name="title_home">Home</string>
+    <string name="title_all_apps">All apps</string>
+    <string name="all_apps">All apps</string>
+    <string name="add_app">Add app</string>
+    <string name="choose_main">Choose main app</string>
+    <string name="choose_main_hint">Open All apps, then press Menu on an app</string>
+    <string name="opens_on_startup">Opens on startup</string>
+    <string name="ok_to_open">OK to open</string>
+    <string name="settings">Settings</string>
+    <string name="fire_tv_home">Fire TV home</string>
+    <string name="hint_menu">Press Menu on a tile for options</string>
+    <string name="hint_all_apps">OK opens an app. Menu pins it or makes it the main tile. Back returns.</string>
+
+    <string name="status_on">Home button: on</string>
+    <string name="status_starting">Home button: starting</string>
+    <string name="status_setup">Home button: needs one time setup from a PC</string>
+
+    <string name="opt_make_main">Make main tile</string>
+    <string name="opt_change_main">Change main app</string>
+    <string name="opt_pin">Add to home</string>
+    <string name="opt_unpin">Remove from home</string>
+    <string name="opt_startup_on">Open on startup: on</string>
+    <string name="opt_startup_off">Open on startup: off</string>
+    <string name="opt_move_first">Move to first place</string>
+
+    <string name="toast_cannot_open">Could not open that app</string>
+    <string name="toast_home_full">Home is full. Remove a tile first.</string>
+    <string name="toast_no_fire_home">Could not open the Fire TV home screen</string>
+</resources>

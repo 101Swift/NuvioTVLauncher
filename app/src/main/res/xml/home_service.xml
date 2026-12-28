@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The service needs one thing from Android: to be told which window is in front
+  (typeWindowStateChanged). It cannot read what is on screen (canRetrieveWindowContent is false)
+  and it does not see remote key presses (no key event filtering).
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/service_description"
+    android:notificationTimeout="0" />
