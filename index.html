@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fire Stick setup</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0D0F14; color: #F4F5F7; font-family: Arial, Helvetica, sans-serif; line-height: 1.45; }
+  main { max-width: 980px; margin: 0 auto; padding: 36px 32px 60px; }
+  h1 { margin: 0 0 6px; font-size: 40px; }
+  .lead { margin: 0 0 30px; color: #A7AFBD; font-size: 22px; }
+  .step { display: flex; gap: 22px; align-items: flex-start; padding: 24px; margin-bottom: 18px; background: #171B24; border: 2px solid #262C39; border-radius: 16px; }
+  .num { flex: 0 0 56px; height: 56px; border-radius: 50%; background: #2B2412; color: #F5B83D; font-size: 28px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+  .body { flex: 1; min-width: 0; }
+  h2 { margin: 0 0 6px; font-size: 28px; }
+  p { margin: 0 0 14px; font-size: 21px; color: #D5D9E0; }
+  a.button { display: inline-block; padding: 18px 34px; background: #F5B83D; color: #17120A; font-size: 26px; font-weight: bold; text-decoration: none; border-radius: 12px; border: 4px solid #F5B83D; }
+  a.button:hover, a.button:focus { background: #FFD27A; border-color: #FFFFFF; outline: none; }
+  a.plain { color: #F5B83D; font-size: 19px; }
+  a.plain:hover, a.plain:focus { color: #FFD27A; }
+  .small { font-size: 18px; color: #A7AFBD; margin: 12px 0 0; }
+  ol { margin: 0; padding-left: 26px; font-size: 21px; color: #D5D9E0; }
+  li { margin-bottom: 8px; }
+  code { background: #0D0F14; padding: 2px 8px; border-radius: 6px; font-size: 19px; }
+  footer { margin-top: 26px; font-size: 17px; color: #A7AFBD; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fire Stick setup</h1>
+  <p class="lead">A personal install page. Two downloads, then one setup step.</p>
+
+  <div class="step">
+    <div class="num">1</div>
+    <div class="body">
+      <h2>Nuvio One</h2>
+      <p>The app itself. This button downloads the newest Fire TV version straight from its official GitHub releases.</p>
+      <a class="button" id="nuvio" href="https://github.com/zoga2o3-ops/Nuvio-One/releases/latest">Download Nuvio One</a>
+      <p class="small" id="nuvio-note">Looking up the newest version…</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">2</div>
+    <div class="body">
+      <h2>Home Launcher</h2>
+      <p>A small helper that opens Nuvio One when the stick starts.</p>
+      <a class="button" href="home-launcher.apk">Download Home Launcher</a>
+      <p class="small">Source code: <a class="plain" href="https://github.com/101Swift/NuvioTVLauncher/tree/home-launcher">github.com/101Swift/NuvioTVLauncher, branch home-launcher</a></p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">3</div>
+    <div class="body">
+      <h2>Set up</h2>
+      <ol>
+        <li>Install both downloads. Open Nuvio One once so it finishes its own first run.</li>
+        <li>Check <b>ADB debugging</b> is on: Settings, My Fire TV, Developer options.</li>
+        <li>Open <b>Home Launcher</b> and choose <b>Set up</b>.</li>
+        <li>When the TV asks "Allow USB debugging?", tick "Always allow" and choose OK.</li>
+        <li>Turn ADB debugging off again. Restart the stick to check it opens Nuvio One.</li>
+      </ol>
+      <p class="small">No Developer options? Settings, My Fire TV, About, then press Select on the device name seven times.</p>
+    </div>
+  </div>
+
+  <footer>
+    Works on Fire TV sticks that run Fire OS. It cannot be installed on the Fire TV Stick 4K Select or the 2026 Fire TV Stick HD, which run Vega OS.
+    Nuvio One is a separate project by its own developer and is not made or endorsed by the owner of this page.
+  </footer>
+</main>
+<script>
+// Point the first button at the newest Fire TV (armeabi-v7a) APK on Nuvio One's official releases.
+// If the lookup fails, the button keeps its link to the releases page.
+(function () {
+  var note = document.getElementById('nuvio-note');
+  var button = document.getElementById('nuvio');
+  function fallback() {
+    note.textContent = 'Opens the official releases page. Choose the file ending in armeabi-v7a-release.apk.';
+  }
+  try {
+    var request = new XMLHttpRequest();
+    request.open('GET', 'https://api.github.com/repos/zoga2o3-ops/Nuvio-One/releases/latest');
+    request.setRequestHeader('Accept', 'application/vnd.github+json');
+    request.timeout = 8000;
+    request.onload = function () {
+      try {
+        var release = JSON.parse(request.responseText);
+        var assets = release.assets || [];
+        for (var i = 0; i < assets.length; i++) {
+          var name = assets[i].name || '';
+          var url = assets[i].browser_download_url || '';
+          if (name.indexOf('armeabi-v7a') !== -1 && /\.apk$/.test(name) &&
+              url.indexOf('https://github.com/zoga2o3-ops/Nuvio-One/releases/download/') === 0) {
+            button.href = url;
+            note.textContent = 'Version ' + String(release.tag_name || '').replace(/[^0-9A-Za-z.\-]/g, '') + ', Fire TV build, from the official releases.';
+            return;
+          }
+        }
+        fallback();
+      } catch (e) { fallback(); }
+    };
+    request.onerror = fallback;
+    request.ontimeout = fallback;
+    request.send();
+  } catch (e) { fallback(); }
+})();
+</script>
+</body>
+</html>
