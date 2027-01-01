@@ -53,7 +53,9 @@ Without it the Home button stops working whenever Fire OS switches the service o
 - **Menu**, or holding OK, shows a tile's options: make it the main tile, move it, remove it.
 - **All apps** lists everything installed. Menu on an app pins it or makes it the main tile.
 - Menu on the main tile switches **Open on startup** on or off. When on, the stick goes straight
-  into the main app after it starts.
+  into the main app after it starts, without showing this launcher first.
+- Menu on the main tile also switches **Home button opens this screen**. It is off by default:
+  the app then only acts at startup, and Home goes to Amazon's home screen as usual.
 - **Fire TV home** opens Amazon's home screen and leaves the Home button alone until you open
   Home Launcher again from the apps row.
 

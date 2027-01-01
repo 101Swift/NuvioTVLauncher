@@ -68,6 +68,26 @@ object Apps {
         }
         return byPackage.values.sortedBy { it.label.lowercase() }
     }
+
+    /**
+     * How to open the main app without showing the launcher first: the saved main app, or on a
+     * fresh install the first Nuvio build found. Null when none of them is installed.
+     */
+    fun mainLaunchIntent(context: Context): Intent? {
+        val pm = context.packageManager
+        val candidates = listOfNotNull(Prefs.mainPackage(context)) + Prefs.MAIN_CANDIDATES
+        for (pkg in candidates) {
+            val intent = try {
+                pm.getLeanbackLaunchIntentForPackage(pkg) ?: pm.getLaunchIntentForPackage(pkg)
+            } catch (_: Throwable) {
+                null
+            }
+            if (intent != null) {
+                return intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+            }
+        }
+        return null
+    }
 }
 
 /** What the user chose: the main tile, the pinned tiles and whether the main app opens on startup. */
@@ -76,6 +96,7 @@ object Prefs {
     private const val KEY_MAIN = "main"
     private const val KEY_PINNED = "pinned"
     private const val KEY_AUTO_OPEN = "auto_open"
+    private const val KEY_HOME_BUTTON = "home_button"
 
     /** Number of app tiles beside the main tile (the sixth place is "All apps"). */
     const val PINNED_SLOTS = 5
@@ -105,5 +126,15 @@ object Prefs {
 
     fun setAutoOpen(context: Context, on: Boolean) {
         prefs(context).edit().putBoolean(KEY_AUTO_OPEN, on).apply()
+    }
+
+    /**
+     * Whether the Home button opens this launcher. Off by default: the app then only acts when the
+     * stick starts, and Home goes to Amazon's home screen as usual.
+     */
+    fun homeButton(context: Context): Boolean = prefs(context).getBoolean(KEY_HOME_BUTTON, false)
+
+    fun setHomeButton(context: Context, on: Boolean) {
+        prefs(context).edit().putBoolean(KEY_HOME_BUTTON, on).apply()
     }
 }

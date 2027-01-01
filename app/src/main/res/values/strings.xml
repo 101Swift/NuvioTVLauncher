@@ -18,6 +18,9 @@
     <string name="hint_all_apps">OK opens an app. Menu pins it or makes it the main tile. Back returns.</string>
 
     <string name="status_on">Home button: on</string>
+    <string name="status_startup_only">Startup only. Home button: Fire TV</string>
+    <string name="opt_home_on">Home button opens this screen: on</string>
+    <string name="opt_home_off">Home button opens this screen: off</string>
     <string name="status_starting">Home button: starting</string>
     <string name="status_setup">Home button: needs one time setup from a PC</string>
 

@@ -134,8 +134,13 @@ class HomeActivity : Activity() {
     @Deprecated("Deprecated in Java")
     @Suppress("OVERRIDE_DEPRECATION")
     override fun onBackPressed() {
-        if (allAppsView.visibility == View.VISIBLE) showHome()
-        // On the home screen Back does nothing: a launcher has nowhere to go back to.
+        if (allAppsView.visibility == View.VISIBLE) {
+            showHome()
+        } else if (!Prefs.homeButton(this)) {
+            // Not acting as the home screen: Back leaves, like any other app.
+            moveTaskToBack(true)
+        }
+        // As the home screen, Back does nothing: a launcher has nowhere to go back to.
     }
 
     // ---- Building the screen ---------------------------------------------------------------
@@ -459,6 +464,7 @@ class HomeActivity : Activity() {
 
     private fun updateStatus() {
         val state = when {
+            HomeService.isRunning && !Prefs.homeButton(this) -> R.string.status_startup_only
             HomeService.isRunning -> R.string.status_on
             ServiceGuard.canWrite(this) -> R.string.status_starting
             else -> R.string.status_setup
@@ -549,6 +555,11 @@ class HomeActivity : Activity() {
                         Prefs.setAutoOpen(this, !on)
                         refresh()
                     }
+                }
+                val homeOn = Prefs.homeButton(this)
+                entries += (if (homeOn) R.string.opt_home_on else R.string.opt_home_off) to {
+                    Prefs.setHomeButton(this, !homeOn)
+                    refresh()
                 }
                 options(app?.label ?: getString(R.string.choose_main), entries)
             }

@@ -109,6 +109,7 @@ class HomeService : AccessibilityService() {
     private val recentRedirects = ArrayDeque<Long>()
     private var loopPausedUntil = 0L
     private var retries = 0
+    private var lastRedirectWasBoot = false
 
     private var bootPending = false
     private var bootRepeatUntil = 0L
@@ -121,7 +122,7 @@ class HomeService : AccessibilityService() {
             retries++
             Log.i(TAG, "Amazon's home screen is still in front, trying again ($retries)")
             lastRedirectAt = 0L
-            redirect("retry", boot = false)
+            redirect("retry", boot = lastRedirectWasBoot)
         } else {
             retries = 0
         }
@@ -252,6 +253,9 @@ class HomeService : AccessibilityService() {
         val now = SystemClock.elapsedRealtime()
         if (now < pausedUntil || now < loopPausedUntil || now < graceUntil) return
         if (now - lastRedirectAt < MIN_GAP_MS) return
+        // Startup only: unless the Home button is switched on in the launcher, act when the stick
+        // starts and otherwise leave Amazon's home screen alone.
+        if (!boot && !Prefs.homeButton(this)) return
 
         recentRedirects.addLast(now)
         while (recentRedirects.isNotEmpty() && recentRedirects.first() < now - LOOP_WINDOW_MS) recentRedirects.removeFirst()
@@ -264,19 +268,27 @@ class HomeService : AccessibilityService() {
         }
 
         lastRedirectAt = now
-        Log.i(TAG, "Opening the launcher ($reason${if (boot) ", startup" else ""})")
+        lastRedirectWasBoot = boot
+        // At startup, with "Open on startup" on, go straight into the main app without showing the launcher.
+        val mainApp = if (boot && Prefs.autoOpen(this)) Apps.mainLaunchIntent(this) else null
+        Log.i(TAG, "Opening ${if (mainApp != null) "the main app" else "the launcher"} ($reason${if (boot) ", startup" else ""})")
         showCover()
         try {
-            startActivity(
-                Intent(this, HomeActivity::class.java)
-                    .addFlags(
-                        Intent.FLAG_ACTIVITY_NEW_TASK or
-                            Intent.FLAG_ACTIVITY_NO_ANIMATION or
-                            Intent.FLAG_ACTIVITY_SINGLE_TOP or
-                            Intent.FLAG_ACTIVITY_CLEAR_TOP,
-                    )
-                    .putExtra(EXTRA_BOOT, boot),
-            )
+            if (mainApp != null) {
+                lastFront = ""
+                startActivity(mainApp)
+            } else {
+                startActivity(
+                    Intent(this, HomeActivity::class.java)
+                        .addFlags(
+                            Intent.FLAG_ACTIVITY_NEW_TASK or
+                                Intent.FLAG_ACTIVITY_NO_ANIMATION or
+                                Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                                Intent.FLAG_ACTIVITY_CLEAR_TOP,
+                        )
+                        .putExtra(EXTRA_BOOT, boot),
+                )
+            }
         } catch (t: Throwable) {
             Log.w(TAG, "Could not open the launcher: $t")
             hideCover()
