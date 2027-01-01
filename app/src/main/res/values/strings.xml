@@ -22,7 +22,18 @@
     <string name="opt_home_on">Home button opens this screen: on</string>
     <string name="opt_home_off">Home button opens this screen: off</string>
     <string name="status_starting">Home button: starting</string>
-    <string name="status_setup">Home button: needs one time setup from a PC</string>
+    <string name="status_setup">Not set up yet. Press Menu on the big tile.</string>
+    <string name="opt_setup">Finish setup</string>
+    <string name="setup_title">One time setup</string>
+    <string name="setup_message">This lets Home Launcher start by itself when the stick starts.\n\n1. ADB debugging must be on: Settings, My Fire TV, Developer options.\n2. Choose Set up.\n3. When the TV asks \"Allow USB debugging?\", tick \"Always allow\" and choose OK.</string>
+    <string name="setup_go">Set up</string>
+    <string name="setup_later">Later</string>
+    <string name="setup_open_settings">Open Settings</string>
+    <string name="setup_working">Working. If the TV asks \"Allow USB debugging?\", tick \"Always allow\" and choose OK.</string>
+    <string name="setup_done">Setup finished. You can switch ADB debugging off again.</string>
+    <string name="setup_adb_off">ADB debugging is off. Turn it on under Settings, My Fire TV, Developer options, then try again.</string>
+    <string name="setup_not_allowed">The debugging question was not accepted. Try again and choose OK when the TV asks.</string>
+    <string name="setup_failed">Setup did not work on this device.</string>
 
     <string name="opt_make_main">Make main tile</string>
     <string name="opt_change_main">Change main app</string>

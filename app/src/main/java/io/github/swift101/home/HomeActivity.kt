@@ -99,6 +99,59 @@ class HomeActivity : Activity() {
         // The service takes a moment to connect after it has been switched back on.
         handler.removeCallbacks(statusTask)
         handler.postDelayed(statusTask, 1500)
+        // First run: offer the one time setup, once per visit.
+        if (!ServiceGuard.canWrite(this) && !setupOffered) {
+            setupOffered = true
+            showSetup()
+        }
+    }
+
+    // ---- One time setup --------------------------------------------------------------------
+
+    private var setupOffered = false
+    private var setupRunning = false
+
+    private fun dialog(): AlertDialog.Builder = AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+
+    private fun showSetup() {
+        if (ServiceGuard.canWrite(this) || setupRunning || isFinishing) return
+        dialog()
+            .setTitle(R.string.setup_title)
+            .setMessage(R.string.setup_message)
+            .setPositiveButton(R.string.setup_go) { _, _ -> runSetup() }
+            .setNeutralButton(R.string.setup_open_settings) { _, _ -> openSettings() }
+            .setNegativeButton(R.string.setup_later, null)
+            .show()
+    }
+
+    private fun runSetup() {
+        if (setupRunning) return
+        setupRunning = true
+        val working = dialog().setTitle(R.string.setup_title).setMessage(R.string.setup_working).setCancelable(false).show()
+        Thread {
+            val result = SelfSetup.run(applicationContext)
+            runOnUiThread {
+                setupRunning = false
+                try {
+                    working.dismiss()
+                } catch (_: Throwable) {
+                }
+                if (isFinishing) return@runOnUiThread
+                if (result == SelfSetup.Result.DONE) {
+                    ServiceGuard.ensure(this)
+                    handler.postDelayed(statusTask, 1500)
+                }
+                val message = when (result) {
+                    SelfSetup.Result.DONE -> R.string.setup_done
+                    SelfSetup.Result.ADB_OFF -> R.string.setup_adb_off
+                    SelfSetup.Result.NOT_ALLOWED -> R.string.setup_not_allowed
+                    SelfSetup.Result.FAILED -> R.string.setup_failed
+                }
+                val shown = dialog().setTitle(R.string.setup_title).setMessage(message).setPositiveButton(android.R.string.ok, null)
+                if (result == SelfSetup.Result.ADB_OFF) shown.setNeutralButton(R.string.setup_open_settings) { _, _ -> openSettings() }
+                shown.show()
+            }
+        }.start()
     }
 
     override fun onPause() {
@@ -548,6 +601,7 @@ class HomeActivity : Activity() {
             KIND_MAIN -> {
                 val app = tag.pkg?.let { byPackage[it] }
                 val entries = ArrayList<Pair<Int, () -> Unit>>()
+                if (!ServiceGuard.canWrite(this)) entries += R.string.opt_setup to { showSetup() }
                 entries += R.string.opt_change_main to { showAllApps() }
                 if (app != null) {
                     val on = Prefs.autoOpen(this)

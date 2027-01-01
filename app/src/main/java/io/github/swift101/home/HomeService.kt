@@ -23,7 +23,7 @@ import android.view.accessibility.AccessibilityEvent
  * start [HomeActivity] over it. A plain black cover hides the moment in between.
  *
  * The service is told only which window is in front (see res/xml/home_service.xml). It cannot read
- * the screen or the remote, and the app has no internet permission.
+ * the screen or the remote. The app's only network connection is the one time setup in SelfSetup.
  *
  * Things it is careful about:
  *  - Fire TV Settings are never covered.

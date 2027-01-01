@@ -15,7 +15,7 @@ android {
 
     defaultConfig {
         applicationId = "io.github.swift101.home"
-        minSdk = 25
+        minSdk = 26
         targetSdk = 34
         versionCode = (System.getenv("HOME_VERSION_CODE") ?: "1").toInt()
         versionName = "1.0"
@@ -52,4 +52,9 @@ android {
         checkReleaseBuilds = false
         abortOnError = false
     }
+}
+
+dependencies {
+    // A small ADB client (Apache 2.0). Used only by SelfSetup, to talk to the stick's own ADB at 127.0.0.1.
+    implementation("dev.mobile:dadb:2.0.0")
 }

@@ -3,8 +3,11 @@
 A small home screen for the Fire TV Stick 4K Plus (Fire OS 8). One large main tile, Nuvio One by
 default, five pinned apps, an All apps page, and a button back to Amazon's own home screen.
 
-It has no internet permission, so it cannot send or fetch anything. The whole app is five Kotlin
-files in `app/src/main/java/io/github/swift101/home/`.
+The whole app is six Kotlin files in `app/src/main/java/io/github/swift101/home/`.
+
+It makes one network connection, and only during setup: to the stick's own ADB at `127.0.0.1`
+(see `SelfSetup.kt`). Nothing leaves the device. Android requires the INTERNET permission even for
+that, so the manifest asks for it.
 
 ## How the Home button works
 
@@ -23,7 +26,20 @@ Safety nets in `HomeService`:
 - If it redirects more than six times in fifteen seconds, it stops for two minutes.
 - The black cover removes itself after two seconds and never takes key presses.
 
-## Install (once, from a PC)
+## Install without a computer
+
+1. On the stick: Settings, My Fire TV, About, press Select on the device name seven times.
+   Then Settings, My Fire TV, Developer options: turn **ADB debugging** on, and under
+   **Install unknown apps** allow the app you will install from (Downloader, for example).
+2. Install Nuvio One and `home-launcher.apk`.
+3. Open Home Launcher and choose **Set up**. When the TV asks "Allow USB debugging?", tick
+   "Always allow" and choose OK.
+4. Turn ADB debugging off again.
+
+The app connects to the stick's own ADB and gives itself the one permission it needs
+(`WRITE_SECURE_SETTINGS`), the same thing the PC commands below do.
+
+## Install from a PC
 
 You need `adb` (Android platform tools) on the PC, and the stick on the same network.
 

@@ -2,7 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- No INTERNET permission: this app cannot send or fetch anything. -->
+    <!--
+      Needed for one thing only: the one time setup connects to the stick's own ADB at 127.0.0.1
+      (see SelfSetup.kt). Android requires this permission even for a connection that never leaves
+      the device. The app makes no other connection.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Re-enable the Home button service after a restart or an update. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
